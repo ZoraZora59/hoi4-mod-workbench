@@ -1,0 +1,33 @@
+# Register character identities during history loading. Country flags expose the phased appointments.
+PRC = {
+	recruit_character = fhj_xu_haidong
+	recruit_character = fhj_huang_kecheng
+	recruit_character = fhj_tan_zheng
+	recruit_character = fhj_xu_guangda
+	recruit_character = fhj_wang_jinshan
+	recruit_character = fhj_yang_jingyu
+	recruit_character = fhj_zhao_shangzhi
+	recruit_character = fhj_peng_xuefeng
+	recruit_character = fhj_wang_lushui
+	recruit_character = fhj_zhang_yuanshou
+	recruit_character = fhj_ma_renxing
+	recruit_character = fhj_zhu_rui
+	recruit_character = fhj_wu_guozhang
+	recruit_character = fhj_li_xuerui
+	recruit_character = fhj_rao_huitan
+	recruit_character = fhj_cai_zhengguo
+	recruit_character = fhj_li_yunlong
+
+	if = {
+		limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+		recruit_character = PRC_he_long
+		recruit_character = PRC_luo_ronghuan
+		recruit_character = PRC_zhang_yunyi
+		recruit_character = PRC_wang_shusheng
+		recruit_character = PRC_zuo_quan
+		if = {
+			limit = { NOT = { has_dlc = "La Resistance" } }
+			recruit_character = fhj_luo_ruiqing
+		}
+	}
+}

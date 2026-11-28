@@ -1,0 +1,121 @@
+add_namespace = fhj_memorial
+
+country_event = {
+	id = fhj_memorial.1
+	title = fhj_memorial_title
+	desc = fhj_memorial.1.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.2
+	title = fhj_memorial_title
+	desc = fhj_memorial.2.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.3
+	title = fhj_memorial_title
+	desc = fhj_memorial.3.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.4
+	title = fhj_memorial_title
+	desc = fhj_memorial.4.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.5
+	title = fhj_memorial_title
+	desc = fhj_memorial.5.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.6
+	title = fhj_memorial_title
+	desc = fhj_memorial.6.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.7
+	title = fhj_memorial_title
+	desc = fhj_memorial.7.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.8
+	title = fhj_memorial_title
+	desc = fhj_memorial.8.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.9
+	title = fhj_memorial_title
+	desc = fhj_memorial.9.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.10
+	title = fhj_memorial_title
+	desc = fhj_memorial.10.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.11
+	title = fhj_memorial_title
+	desc = fhj_memorial.11.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}
+
+country_event = {
+	id = fhj_memorial.12
+	title = fhj_memorial_title
+	desc = fhj_memorial.12.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_memorial_close }
+}

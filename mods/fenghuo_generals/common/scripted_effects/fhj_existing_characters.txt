@@ -1,0 +1,946 @@
+# Country entry points run once, when the campaign or arrival event makes the officer available.
+# Existing land leaders keep their command, experience and earned traits. Stat adjustments here
+# are differences from the game’s 1.20.1 defaults; other roles and DLC-specific story traits stay intact.
+
+fhj_configure_zhu_de = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_zhu_de } }
+		if = {
+			limit = { has_character = PRC_zhu_de }
+			PRC_zhu_de = {
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { is_corps_commander = yes }
+						promote_leader = yes
+					}
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						if = {
+							limit = { has_trait = brilliant_strategist }
+							remove_unit_leader_trait = brilliant_strategist
+						}
+					}
+					else = {
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = organizer } }
+						add_unit_leader_trait = organizer
+					}
+					if = {
+						limit = { NOT = { has_trait = logistics_wizard } }
+						add_unit_leader_trait = logistics_wizard
+					}
+				}
+				else = {
+						add_field_marshal_role = {
+						character = PRC_zhu_de
+						traits = { organizer logistics_wizard }
+						skill = 4
+						attack_skill = 3
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 4
+					}
+				}
+			}
+			set_country_flag = fhj_configured_zhu_de
+		}
+	}
+}
+
+fhj_configure_peng_dehuai = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_peng_dehuai } }
+		if = {
+			limit = { has_character = PRC_peng_dehuai }
+			PRC_peng_dehuai = {
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_attack = 1
+						add_defense = -1
+						add_planning = -1
+						if = {
+							limit = { has_trait = inflexible_strategist }
+							remove_unit_leader_trait = inflexible_strategist
+						}
+					}
+					else = {
+						add_defense = 1
+						add_logistics = -1
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_mountaineer } }
+						add_unit_leader_trait = trait_mountaineer
+					}
+					if = {
+						limit = { NOT = { has_trait = infantry_leader } }
+						add_unit_leader_trait = infantry_leader
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_peng_dehuai
+						traits = { trait_mountaineer infantry_leader }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 4
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_peng_dehuai
+		}
+	}
+}
+
+fhj_configure_lin_biao = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_lin_biao } }
+		if = {
+			limit = { has_character = PRC_lin_biao }
+			PRC_lin_biao = {
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						fhj_raise_commander_level_only = yes
+						add_attack = 1
+						add_defense = 1
+						add_planning = 1
+						if = {
+							limit = { has_trait = brilliant_strategist }
+							remove_unit_leader_trait = brilliant_strategist
+						}
+						if = {
+							limit = { has_trait = trait_reckless }
+							remove_unit_leader_trait = trait_reckless
+						}
+						if = {
+							limit = { has_trait = guerilla_fighter }
+							remove_unit_leader_trait = guerilla_fighter
+						}
+					}
+					else = {
+						add_attack = 1
+						add_defense = -1
+						add_planning = 2
+						add_logistics = -2
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+						if = {
+							limit = { has_trait = trait_mountaineer }
+							remove_unit_leader_trait = trait_mountaineer
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_cautious } }
+						add_unit_leader_trait = trait_cautious
+					}
+					if = {
+						limit = { NOT = { has_trait = trickster } }
+						add_unit_leader_trait = trickster
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_lin_biao
+						traits = { trait_cautious trickster }
+						skill = 5
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_lin_biao
+		}
+	}
+}
+
+fhj_configure_liu_bocheng = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_liu_bocheng } }
+		if = {
+			limit = { has_character = PRC_liu_bocheng }
+			PRC_liu_bocheng = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_liu_bocheng_large small = GFX_fhj_liu_bocheng_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+						if = {
+							limit = { has_trait = trait_reckless }
+							remove_unit_leader_trait = trait_reckless
+						}
+						if = {
+							limit = { has_trait = old_guard }
+							remove_unit_leader_trait = old_guard
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = skilled_staffer } }
+						add_unit_leader_trait = skilled_staffer
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_engineer } }
+						add_unit_leader_trait = trait_engineer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_liu_bocheng
+						traits = { skilled_staffer trait_engineer }
+						skill = 4
+						attack_skill = 2
+						defense_skill = 3
+						planning_skill = 5
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_liu_bocheng
+		}
+	}
+}
+
+fhj_configure_he_long = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_he_long } }
+		if = {
+			limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+			set_country_flag = PRC_he_long_has_arrived
+		}
+		if = {
+			limit = { has_character = PRC_he_long }
+			PRC_he_long = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_he_long_large small = GFX_fhj_he_long_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_trait = guerilla_fighter }
+						remove_unit_leader_trait = guerilla_fighter
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_mountaineer } }
+						add_unit_leader_trait = trait_mountaineer
+					}
+					if = {
+						limit = { NOT = { has_trait = militias_officer } }
+						add_unit_leader_trait = militias_officer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_he_long
+						traits = { trait_mountaineer militias_officer }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_he_long
+		}
+	}
+}
+
+fhj_configure_chen_yi = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_chen_yi } }
+		if = {
+			limit = { has_character = PRC_chen_yi }
+			PRC_chen_yi = {
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_attack = -1
+						add_defense = 1
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+					}
+					else = {
+						add_attack = -2
+						add_logistics = 1
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trickster } }
+						add_unit_leader_trait = trickster
+					}
+					if = {
+						limit = { NOT = { has_trait = guerilla_fighter } }
+						add_unit_leader_trait = guerilla_fighter
+					}
+					if = {
+						limit = { NOT = { has_trait = organizer } }
+						add_unit_leader_trait = organizer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_chen_yi
+						traits = { trickster guerilla_fighter organizer }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 3
+						planning_skill = 2
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_chen_yi
+		}
+	}
+}
+
+fhj_configure_luo_ronghuan = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_luo_ronghuan } }
+		if = {
+			limit = { has_character = PRC_luo_ronghuan }
+			PRC_luo_ronghuan = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_luo_ronghuan_large small = GFX_fhj_luo_ronghuan_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					add_skill_level = 1
+					add_attack = -1
+					add_defense = 1
+					add_planning = 2
+					add_logistics = 1
+					if = {
+						limit = { has_trait = career_officer }
+						remove_unit_leader_trait = career_officer
+					}
+					if = {
+						limit = { NOT = { has_trait = fhj_political_reorganization } }
+						add_unit_leader_trait = fhj_political_reorganization
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_luo_ronghuan
+						traits = { fhj_political_reorganization }
+						skill = 3
+						attack_skill = 1
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_luo_ronghuan
+		}
+	}
+}
+
+fhj_configure_xu_xiangqian = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_xu_xiangqian } }
+		if = {
+			limit = { has_character = PRC_xu_xiangqian }
+			PRC_xu_xiangqian = {
+				set_portraits = { army = { large = GFX_fhj_xu_xiangqian_large small = GFX_fhj_xu_xiangqian_small } }
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { NOT = { has_trait = infantry_leader } }
+						add_unit_leader_trait = infantry_leader
+					}
+					if = {
+						limit = { NOT = { has_trait = hill_fighter } }
+						add_unit_leader_trait = hill_fighter
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_xu_xiangqian
+						traits = { infantry_leader hill_fighter }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 4
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_xu_xiangqian
+		}
+	}
+}
+
+fhj_configure_nie_rongzhen = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_nie_rongzhen } }
+		if = {
+			limit = { has_character = PRC_nie_rongzhen }
+			PRC_nie_rongzhen = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_nie_rongzhen_large small = GFX_fhj_nie_rongzhen_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_defense = 1
+						add_logistics = -1
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+						if = {
+							limit = { has_trait = guerilla_fighter }
+							remove_unit_leader_trait = guerilla_fighter
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = fhj_base_building } }
+						add_unit_leader_trait = fhj_base_building
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_nie_rongzhen
+						traits = { fhj_base_building }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 4
+						planning_skill = 2
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_nie_rongzhen
+		}
+	}
+}
+
+fhj_configure_ye_jianying = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_ye_jianying } }
+		if = {
+			limit = { has_character = PRC_ye_jianying }
+			PRC_ye_jianying = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_ye_jianying_large small = GFX_fhj_ye_jianying_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_skill_level = 1
+						add_attack = -1
+						add_planning = 3
+						add_logistics = 1
+						if = {
+							limit = { NOT = { has_dlc = "La Resistance" } }
+							add_attack = -1
+						}
+						if = {
+							limit = { has_trait = politically_connected }
+							remove_unit_leader_trait = politically_connected
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = skilled_staffer } }
+						add_unit_leader_trait = skilled_staffer
+					}
+					if = {
+						limit = { NOT = { has_trait = organizer } }
+						add_unit_leader_trait = organizer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_ye_jianying
+						traits = { skilled_staffer organizer }
+						skill = 3
+						attack_skill = 1
+						defense_skill = 2
+						planning_skill = 4
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_ye_jianying
+		}
+	}
+}
+
+fhj_configure_su_yu = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_su_yu } }
+		if = {
+			limit = { has_character = PRC_su_yu }
+			PRC_su_yu = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_su_yu_large small = GFX_fhj_su_yu_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_defense = -1
+						add_planning = 2
+						add_logistics = -1
+						if = {
+							limit = { has_trait = militias_officer }
+							remove_unit_leader_trait = militias_officer
+						}
+						if = {
+							limit = { has_trait = organizer }
+							remove_unit_leader_trait = organizer
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trickster } }
+						add_unit_leader_trait = trickster
+					}
+					if = {
+						limit = { NOT = { has_trait = infantry_officer } }
+						add_unit_leader_trait = infantry_officer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_su_yu
+						traits = { trickster infantry_officer }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 2
+						planning_skill = 5
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_su_yu
+		}
+	}
+}
+
+fhj_configure_chen_geng = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_chen_geng } }
+		if = {
+			limit = { has_character = PRC_chen_geng }
+			PRC_chen_geng = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_chen_geng_large small = GFX_fhj_chen_geng_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						if = {
+							limit = { has_trait = infantry_officer }
+							remove_unit_leader_trait = infantry_officer
+						}
+						if = {
+							limit = { has_trait = guerilla_fighter }
+							remove_unit_leader_trait = guerilla_fighter
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trickster } }
+						add_unit_leader_trait = trickster
+					}
+					if = {
+						limit = { NOT = { has_trait = infantry_leader } }
+						add_unit_leader_trait = infantry_leader
+					}
+					if = {
+						limit = { NOT = { has_trait = ambusher } }
+						add_unit_leader_trait = ambusher
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_chen_geng
+						traits = { trickster infantry_leader ambusher }
+						skill = 3
+						attack_skill = 3
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_chen_geng
+		}
+	}
+}
+
+fhj_configure_xiao_jinguang = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_xiao_jinguang } }
+		if = {
+			limit = { has_character = PRC_ziao_jingguang }
+			PRC_ziao_jingguang = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_xiao_jinguang_large small = GFX_fhj_xiao_jinguang_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_skill_level = 1
+						add_defense = 2
+						add_logistics = 1
+						if = {
+							limit = { has_trait = harsh_leader }
+							remove_unit_leader_trait = harsh_leader
+						}
+						if = {
+							limit = { has_trait = old_guard }
+							remove_unit_leader_trait = old_guard
+						}
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_engineer } }
+						add_unit_leader_trait = trait_engineer
+					}
+					if = {
+						limit = { NOT = { has_trait = organizer } }
+						add_unit_leader_trait = organizer
+					}
+				}
+				else_if = {
+						limit = { NOT = { is_navy_leader = yes } }
+						add_corps_commander_role = {
+						character = PRC_ziao_jingguang
+						traits = { trait_engineer organizer }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 4
+						planning_skill = 2
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_xiao_jinguang
+		}
+	}
+}
+
+fhj_configure_zhang_yunyi = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_zhang_yunyi } }
+		if = {
+			limit = { has_character = PRC_zhang_yunyi }
+			PRC_zhang_yunyi = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_zhang_yunyi_large small = GFX_fhj_zhang_yunyi_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					add_skill_level = 1
+					add_attack = 1
+					add_defense = 1
+					add_logistics = 1
+					if = {
+						limit = { has_trait = guerilla_fighter }
+						remove_unit_leader_trait = guerilla_fighter
+					}
+					if = {
+						limit = { NOT = { has_trait = skilled_staffer } }
+						add_unit_leader_trait = skilled_staffer
+					}
+					if = {
+						limit = { NOT = { has_trait = organizer } }
+						add_unit_leader_trait = organizer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_zhang_yunyi
+						traits = { skilled_staffer organizer }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_zhang_yunyi
+		}
+	}
+}
+
+fhj_configure_luo_ruiqing = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_luo_ruiqing } }
+		if = {
+			limit = { NOT = { OR = { has_dlc = "No Compromise, No Surrender" has_dlc = "La Resistance" } } }
+			if = {
+				limit = { has_character = fhj_luo_ruiqing }
+				fhj_luo_ruiqing = {
+					if = {
+						limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+						set_portraits = { army = { large = GFX_fhj_luo_ruiqing_large small = GFX_fhj_luo_ruiqing_small } }
+					}
+					if = {
+						limit = { is_army_leader = yes }
+						if = {
+							limit = { NOT = { has_trait = harsh_leader } }
+							add_unit_leader_trait = harsh_leader
+						}
+						if = {
+							limit = { NOT = { has_trait = infantry_officer } }
+							add_unit_leader_trait = infantry_officer
+						}
+					}
+					else = {
+							add_corps_commander_role = {
+							character = fhj_luo_ruiqing
+							traits = { harsh_leader infantry_officer }
+							skill = 2
+							attack_skill = 1
+							defense_skill = 3
+							planning_skill = 2
+							logistics_skill = 1
+						}
+					}
+				}
+				set_country_flag = fhj_configured_luo_ruiqing
+			}
+		}
+		else = {
+			if = {
+				limit = { has_character = PRC_luo_ruiqing }
+				PRC_luo_ruiqing = {
+					if = {
+						limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+						set_portraits = { army = { large = GFX_fhj_luo_ruiqing_large small = GFX_fhj_luo_ruiqing_small } }
+					}
+					if = {
+						limit = { is_army_leader = yes }
+						if = {
+							limit = { has_dlc = "No Compromise, No Surrender" }
+							add_attack = -1
+							add_defense = 2
+							add_logistics = -1
+							if = {
+								limit = { has_trait = politically_connected }
+								remove_unit_leader_trait = politically_connected
+							}
+						}
+						if = {
+							limit = { NOT = { has_trait = harsh_leader } }
+							add_unit_leader_trait = harsh_leader
+						}
+						if = {
+							limit = { NOT = { has_trait = infantry_officer } }
+							add_unit_leader_trait = infantry_officer
+						}
+					}
+					else = {
+							add_corps_commander_role = {
+							character = PRC_luo_ruiqing
+							traits = { harsh_leader infantry_officer }
+							skill = 2
+							attack_skill = 1
+							defense_skill = 3
+							planning_skill = 2
+							logistics_skill = 1
+						}
+					}
+				}
+				set_country_flag = fhj_configured_luo_ruiqing
+			}
+		}
+	}
+}
+
+fhj_configure_wang_shusheng = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_wang_shusheng } }
+		if = {
+			limit = { has_character = PRC_wang_shusheng }
+			PRC_wang_shusheng = {
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { NOT = { has_trait = infantry_leader } }
+						add_unit_leader_trait = infantry_leader
+					}
+					if = {
+						limit = { NOT = { has_trait = trait_mountaineer } }
+						add_unit_leader_trait = trait_mountaineer
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_wang_shusheng
+						traits = { infantry_leader trait_mountaineer }
+						skill = 4
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
+			}
+			set_country_flag = fhj_configured_wang_shusheng
+		}
+	}
+}
+
+fhj_configure_zuo_quan = {
+	if = {
+		limit = { original_tag = PRC NOT = { has_country_flag = fhj_configured_zuo_quan } }
+		if = {
+			limit = { has_character = PRC_zuo_quan }
+			PRC_zuo_quan = {
+				if = {
+					limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+					set_portraits = { army = { large = GFX_fhj_zuo_quan_large small = GFX_fhj_zuo_quan_small } }
+				}
+				if = {
+					limit = { is_army_leader = yes }
+					if = {
+						limit = { has_dlc = "No Compromise, No Surrender" }
+						add_attack = -1
+						add_planning = 2
+						add_logistics = -1
+					}
+					if = {
+						limit = { NOT = { has_trait = skilled_staffer } }
+						add_unit_leader_trait = skilled_staffer
+					}
+					if = {
+						limit = { NOT = { has_trait = trickster } }
+						add_unit_leader_trait = trickster
+					}
+				}
+				else = {
+						add_corps_commander_role = {
+						character = PRC_zuo_quan
+						traits = { skilled_staffer trickster }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
+			}
+			set_country_flag = fhj_configured_zuo_quan
+		}
+	}
+}
+
+# Apply the same improvements to newly configured commanders and to officers
+# already serving in a 0.1.0 campaign, including anyone promoted by the player.
+fhj_upgrade_existing_commander_balance = {
+	if = {
+		limit = {
+			has_country_flag = fhj_configured_zhu_de
+			NOT = { has_country_flag = fhj_balance_upgraded_zhu_de }
+			has_character = PRC_zhu_de
+			PRC_zhu_de = { is_field_marshal = yes }
+		}
+		PRC_zhu_de = {
+			fhj_raise_commander_level_only = yes
+			add_defense = 1
+			add_planning = 1
+			add_logistics = 1
+			if = {
+				# The base-game general's earlier promotion deducted one point in each skill.
+				limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+				add_attack = 1
+				add_defense = 1
+				add_planning = 1
+				add_logistics = 1
+			}
+		}
+		set_country_flag = fhj_balance_upgraded_zhu_de
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_configured_peng_dehuai
+			NOT = { has_country_flag = fhj_balance_upgraded_peng_dehuai }
+			has_character = PRC_peng_dehuai
+			PRC_peng_dehuai = { is_army_leader = yes }
+		}
+		PRC_peng_dehuai = {
+			fhj_raise_commander_level_only = yes
+			add_attack = 1
+			add_defense = 1
+			add_logistics = 1
+		}
+		set_country_flag = fhj_balance_upgraded_peng_dehuai
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_configured_xu_xiangqian
+			NOT = { has_country_flag = fhj_balance_upgraded_xu_xiangqian }
+			has_character = PRC_xu_xiangqian
+			PRC_xu_xiangqian = { is_army_leader = yes }
+		}
+		PRC_xu_xiangqian = {
+			fhj_raise_commander_level_only = yes
+			add_attack = 1
+			add_defense = 1
+			add_logistics = 1
+		}
+		set_country_flag = fhj_balance_upgraded_xu_xiangqian
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_configured_chen_geng
+			NOT = { has_country_flag = fhj_balance_upgraded_chen_geng }
+			has_character = PRC_chen_geng
+			PRC_chen_geng = { is_army_leader = yes }
+		}
+		PRC_chen_geng = {
+			fhj_raise_commander_level_only = yes
+			add_attack = 1
+			add_defense = 1
+			add_planning = 1
+		}
+		set_country_flag = fhj_balance_upgraded_chen_geng
+	}
+}
+

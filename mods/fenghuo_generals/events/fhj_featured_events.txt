@@ -1,0 +1,35 @@
+add_namespace = fhj
+
+country_event = {
+	id = fhj.101
+	title = fhj.101.t
+	desc = fhj.101.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+
+	option = {
+		name = fhj.101.a
+		set_country_flag = fhj_li_yunlong_in_service
+		custom_effect_tooltip = fhj_li_yunlong_joins
+	}
+	option = { name = fhj.101.b }
+}
+
+country_event = {
+	id = fhj.102
+	title = fhj.102.t
+	desc = fhj.102.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		original_tag = PRC
+		has_character = fhj_li_yunlong
+		has_country_flag = fhj_li_yunlong_in_service
+	}
+
+	option = {
+		name = fhj.102.a
+		fhj_li_yunlong = { add_unit_leader_trait = fhj_independent_regiment }
+	}
+}

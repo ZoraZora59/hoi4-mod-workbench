@@ -1,0 +1,43 @@
+characters = {
+	fhj_zhao_shangzhi = {
+		name = MAN_zhao_shangzhi
+		portraits = {
+			army = {
+				large = GFX_fhj_zhao_shangzhi_large
+				small = GFX_fhj_zhao_shangzhi_small
+			}
+		}
+		corps_commander = {
+			visible = {
+				has_country_flag = fhj_zhao_ready
+				NOT = { fhj_zhao_governs_manchuria = yes }
+			}
+			traits = { trickster ranger }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	fhj_li_yunlong = {
+		name = fhj_li_yunlong
+		portraits = {
+			army = {
+				large = GFX_fhj_lin_zhengshan_large
+				small = GFX_fhj_lin_zhengshan_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_li_yunlong_in_service }
+			traits = { trait_reckless infantry_leader infantry_expert }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

@@ -1,0 +1,90 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_fhj_he_long_large"
+		texturefile = "gfx/leaders/fhj/he_long_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_he_long_small"
+		texturefile = "gfx/leaders/fhj/he_long_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_luo_ronghuan_large"
+		texturefile = "gfx/leaders/fhj/luo_ronghuan_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_luo_ronghuan_small"
+		texturefile = "gfx/leaders/fhj/luo_ronghuan_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_nie_rongzhen_large"
+		texturefile = "gfx/leaders/fhj/nie_rongzhen_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_nie_rongzhen_small"
+		texturefile = "gfx/leaders/fhj/nie_rongzhen_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_ye_jianying_large"
+		texturefile = "gfx/leaders/fhj/ye_jianying_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_ye_jianying_small"
+		texturefile = "gfx/leaders/fhj/ye_jianying_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_xiao_jinguang_large"
+		texturefile = "gfx/leaders/fhj/xiao_jinguang_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_xiao_jinguang_small"
+		texturefile = "gfx/leaders/fhj/xiao_jinguang_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zhang_yunyi_large"
+		texturefile = "gfx/leaders/fhj/zhang_yunyi_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zhang_yunyi_small"
+		texturefile = "gfx/leaders/fhj/zhang_yunyi_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zuo_quan_large"
+		texturefile = "gfx/leaders/fhj/zuo_quan_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zuo_quan_small"
+		texturefile = "gfx/leaders/fhj/zuo_quan_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_su_yu_large"
+		texturefile = "gfx/leaders/fhj/su_yu_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_su_yu_small"
+		texturefile = "gfx/leaders/fhj/su_yu_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_chen_geng_large"
+		texturefile = "gfx/leaders/fhj/chen_geng_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_chen_geng_small"
+		texturefile = "gfx/leaders/fhj/chen_geng_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_liu_bocheng_large"
+		texturefile = "gfx/leaders/fhj/liu_bocheng_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_liu_bocheng_small"
+		texturefile = "gfx/leaders/fhj/liu_bocheng_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_luo_ruiqing_large"
+		texturefile = "gfx/leaders/fhj/luo_ruiqing_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_luo_ruiqing_small"
+		texturefile = "gfx/leaders/fhj/luo_ruiqing_small.dds"
+	}
+}

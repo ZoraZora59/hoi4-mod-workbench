@@ -1,0 +1,330 @@
+characters = {
+	fhj_xu_haidong = {
+		name = fhj_xu_haidong
+		portraits = {
+			army = {
+				large = GFX_fhj_xu_haidong_large
+				small = GFX_fhj_xu_haidong_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer hill_fighter }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_huang_kecheng = {
+		name = fhj_huang_kecheng
+		portraits = {
+			army = {
+				large = GFX_fhj_huang_kecheng_large
+				small = GFX_fhj_huang_kecheng_small
+			}
+		}
+		corps_commander = {
+			traits = { organizer fhj_troop_training }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	fhj_tan_zheng = {
+		name = fhj_tan_zheng
+		portraits = {
+			army = {
+				large = GFX_fhj_tan_zheng_large
+				small = GFX_fhj_tan_zheng_small
+			}
+		}
+		corps_commander = {
+			traits = { fhj_political_reorganization }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = fhj_tan_zheng
+			allowed = { original_tag = PRC }
+			traits = { army_chief_morale_1 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+
+	}
+
+	fhj_xu_guangda = {
+		name = fhj_xu_guangda
+		portraits = {
+			army = {
+				large = GFX_fhj_xu_guangda_large
+				small = GFX_fhj_xu_guangda_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_school_ready }
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	fhj_wang_jinshan = {
+		name = fhj_wang_jinshan
+		portraits = {
+			army = {
+				large = GFX_fhj_wang_jinshan_large
+				small = GFX_fhj_wang_jinshan_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_north_ready }
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	fhj_yang_jingyu = {
+		name = fhj_yang_jingyu
+		portraits = {
+			army = {
+				large = GFX_fhj_yang_jingyu_large
+				small = GFX_fhj_yang_jingyu_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_resistance_contact }
+			traits = { ranger winter_specialist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	fhj_peng_xuefeng = {
+		name = fhj_peng_xuefeng
+		portraits = {
+			army = {
+				large = GFX_fhj_peng_xuefeng_large
+				small = GFX_fhj_peng_xuefeng_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_south_ready }
+			traits = { cavalry_officer organizer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_wang_lushui = {
+		name = fhj_wang_lushui
+		portraits = {
+			army = {
+				large = GFX_fhj_wang_lushui_large
+				small = GFX_fhj_wang_lushui_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_north_ready }
+			traits = { infantry_leader ambusher }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_zhang_yuanshou = {
+		name = fhj_zhang_yuanshou
+		portraits = {
+			army = {
+				large = GFX_fhj_zhang_yuanshou_large
+				small = GFX_fhj_zhang_yuanshou_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_north_ready }
+			traits = { organizer }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+		advisor = {
+			visible = { has_country_flag = fhj_north_ready }
+			slot = high_command
+			idea_token = fhj_zhang_yuanshou
+			ledger = army
+			allowed = { original_tag = PRC }
+			traits = { army_logistics_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+
+	}
+
+	fhj_ma_renxing = {
+		name = fhj_ma_renxing
+		portraits = {
+			army = {
+				large = GFX_fhj_ma_renxing_large
+				small = GFX_fhj_ma_renxing_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			traits = { infantry_leader trait_engineer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_zhu_rui = {
+		name = fhj_zhu_rui
+		portraits = {
+			army = {
+				large = GFX_fhj_zhu_rui_large
+				small = GFX_fhj_zhu_rui_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			traits = { trait_engineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+		advisor = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			slot = high_command
+			idea_token = fhj_zhu_rui
+			ledger = army
+			allowed = { original_tag = PRC }
+			available = { has_country_flag = fhj_artillery_school_ready }
+			traits = { army_artillery_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+
+	}
+
+	fhj_wu_guozhang = {
+		name = fhj_wu_guozhang
+		portraits = {
+			army = {
+				large = GFX_fhj_wu_guozhang_large
+				small = GFX_fhj_wu_guozhang_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			traits = { infantry_officer hill_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_li_xuerui = {
+		name = fhj_li_xuerui
+		portraits = {
+			army = {
+				large = GFX_fhj_li_xuerui_large
+				small = GFX_fhj_li_xuerui_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			traits = { infantry_leader ambusher }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_rao_huitan = {
+		name = fhj_rao_huitan
+		portraits = {
+			army = {
+				large = GFX_fhj_rao_huitan_large
+				small = GFX_fhj_rao_huitan_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_south_ready }
+			traits = { trickster skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	fhj_cai_zhengguo = {
+		name = fhj_cai_zhengguo
+		portraits = {
+			army = {
+				large = GFX_fhj_cai_zhengguo_large
+				small = GFX_fhj_cai_zhengguo_small
+			}
+		}
+		corps_commander = {
+			visible = { has_country_flag = fhj_field_armies_ready }
+			traits = { infantry_leader organizer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+}

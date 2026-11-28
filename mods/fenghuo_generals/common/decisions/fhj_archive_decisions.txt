@@ -1,0 +1,87 @@
+fhj_personnel = {
+	fhj_read_marshals = {
+		icon = generic_political_discourse
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = { country_event = { id = fhj_archive.1 } }
+	}
+
+	fhj_read_generals = {
+		icon = generic_political_discourse
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = { country_event = { id = fhj_archive.2 } }
+	}
+
+	fhj_read_resistance = {
+		icon = generic_political_discourse
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = { country_event = { id = fhj_archive.3 } }
+	}
+
+	fhj_read_korea = {
+		icon = generic_political_discourse
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = { country_event = { id = fhj_archive.4 } }
+	}
+
+	fhj_transfer_xiao_to_navy = {
+		icon = generic_naval
+		visible = {
+			has_country_flag = fhj_north_ready
+			NOT = { has_dlc = "No Compromise, No Surrender" }
+			has_character = PRC_ziao_jingguang
+			PRC_ziao_jingguang = { is_army_leader = yes }
+		}
+		available = { has_navy_size = { size > 0 } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			PRC_ziao_jingguang = { remove_unit_leader_role = yes }
+			add_naval_commander_role = {
+				character = PRC_ziao_jingguang
+				traits = { navy_career_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				maneuvering_skill = 1
+				coordination_skill = 2
+				legacy_id = -1
+			}
+		}
+	}
+
+	fhj_artillery_school = {
+		icon = generic_prepare_civil_war
+		visible = {
+			has_country_flag = fhj_field_armies_ready
+			has_character = fhj_zhu_rui
+		}
+		available = {
+			has_tech = artillery1
+			OR = {
+				controls_state = 328
+				controls_state = 714
+				controls_state = 715
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_country_flag = fhj_artillery_school_ready
+			custom_effect_tooltip = fhj_artillery_school_tt
+		}
+	}
+}

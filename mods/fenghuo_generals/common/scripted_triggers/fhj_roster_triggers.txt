@@ -1,0 +1,50 @@
+fhj_at_war_with_japan = {
+	OR = {
+		has_war_with = JAP
+		AND = {
+			has_war_with = MAN
+			MAN = { is_subject_of = JAP }
+		}
+	}
+}
+
+fhj_northeast_contact = {
+	OR = {
+		controls_state = 328
+		controls_state = 714
+		controls_state = 715
+		controls_state = 717
+		AND = {
+			date > 1936.8.1
+			fhj_at_war_with_japan = yes
+		}
+	}
+}
+
+fhj_zhao_governs_manchuria = {
+	country_exists = MAN
+	MAN = { has_country_leader = { character = MAN_zhao_shangzhi } }
+}
+
+fhj_civil_war_front = {
+	date > 1945.8.14
+	has_war_with = CHI
+}
+
+fhj_deployed_in_korea = {
+	num_divisions_in_states = {
+		count > 0
+		states = { 525 527 1029 1030 1031 }
+	}
+}
+
+fhj_korean_front = {
+	date > 1950.6.24
+	has_war = yes
+	fhj_deployed_in_korea = yes
+	NOT = { fhj_at_war_with_japan = yes }
+}
+
+fhj_armored_formation_ready = {
+	has_army_size = { size > 0 type = armor }
+}

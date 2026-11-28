@@ -1,0 +1,30 @@
+characters = {
+	# Neither of the vanilla character's two instances is eligible without these expansions.
+	fhj_luo_ruiqing = {
+		instance = {
+			allowed = {
+				NOT = {
+					OR = {
+						has_dlc = "No Compromise, No Surrender"
+						has_dlc = "La Resistance"
+					}
+				}
+			}
+			name = PRC_luo_ruiqing
+			portraits = {
+				army = {
+					large = GFX_fhj_luo_ruiqing_large
+					small = GFX_fhj_luo_ruiqing_small
+				}
+			}
+			corps_commander = {
+				traits = { harsh_leader infantry_officer }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 1
+			}
+		}
+	}
+}

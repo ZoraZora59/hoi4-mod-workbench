@@ -1,0 +1,23 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			PRC = {
+				if = {
+					limit = { has_character = fhj_xu_haidong }
+					fhj_update_roster = yes
+				}
+			}
+		}
+	}
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					has_capitulated = no
+					has_character = fhj_xu_haidong
+				}
+				fhj_update_roster = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_trait_fhj_political_reorganization"
+		texturefile = "gfx/interface/traits/trait_inspirational_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_trait_fhj_base_building"
+		texturefile = "gfx/interface/traits/trait_guerilla_fighter.dds"
+	}
+	spriteType = {
+		name = "GFX_trait_fhj_troop_training"
+		texturefile = "gfx/interface/traits/personal/trait_infantry_officer.dds"
+	}
+	spriteType = {
+		name = "GFX_trait_fhj_independent_regiment"
+		texturefile = "gfx/interface/traits/trait_scavenger.dds"
+	}
+}

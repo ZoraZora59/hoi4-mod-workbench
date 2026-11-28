@@ -1,0 +1,121 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_01"
+		texturefile = "gfx/leaders/fhj_portraits/male_01.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_01_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_01_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_02"
+		texturefile = "gfx/leaders/fhj_portraits/male_02.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_02_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_02_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_03"
+		texturefile = "gfx/leaders/fhj_portraits/male_03.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_03_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_03_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_04"
+		texturefile = "gfx/leaders/fhj_portraits/male_04.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_04_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_04_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_05"
+		texturefile = "gfx/leaders/fhj_portraits/male_05.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_05_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_05_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_06"
+		texturefile = "gfx/leaders/fhj_portraits/male_06.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_06_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_06_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_07"
+		texturefile = "gfx/leaders/fhj_portraits/male_07.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_07_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_07_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_08"
+		texturefile = "gfx/leaders/fhj_portraits/male_08.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_male_08_small"
+		texturefile = "gfx/leaders/fhj_portraits/male_08_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_01"
+		texturefile = "gfx/leaders/fhj_portraits/female_01.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_01_small"
+		texturefile = "gfx/leaders/fhj_portraits/female_01_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_02"
+		texturefile = "gfx/leaders/fhj_portraits/female_02.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_02_small"
+		texturefile = "gfx/leaders/fhj_portraits/female_02_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_03"
+		texturefile = "gfx/leaders/fhj_portraits/female_03.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_03_small"
+		texturefile = "gfx/leaders/fhj_portraits/female_03_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_04"
+		texturefile = "gfx/leaders/fhj_portraits/female_04.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_fhj_chinese_female_04_small"
+		texturefile = "gfx/leaders/fhj_portraits/female_04_small.dds"
+	}
+}

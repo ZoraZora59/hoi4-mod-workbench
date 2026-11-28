@@ -1,0 +1,5 @@
+fhj_personnel = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { original_tag = PRC }
+	visible = { is_ai = no }
+}

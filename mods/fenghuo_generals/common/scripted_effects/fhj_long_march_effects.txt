@@ -1,0 +1,69 @@
+# Award the same land trait to historical participants once they have an army role.
+# The four participating forces were the First, Second and Fourth Front Armies and the 25th Red Army.
+fhj_apply_long_march_experience = {
+	every_army_leader = {
+		include_invisible = yes
+		limit = {
+			NOT = { has_trait = PRC_survivor_of_the_long_march }
+			# A character ID is only resolvable here while its holder belongs to this country.
+			OR = {
+				# Founding marshals
+				AND = { PREV = { has_character = PRC_zhu_de } is_character = PRC_zhu_de }
+				AND = { PREV = { has_character = PRC_peng_dehuai } is_character = PRC_peng_dehuai }
+				AND = { PREV = { has_character = PRC_lin_biao } is_character = PRC_lin_biao }
+				AND = { PREV = { has_character = PRC_liu_bocheng } is_character = PRC_liu_bocheng }
+				AND = { PREV = { has_character = PRC_he_long } is_character = PRC_he_long }
+				AND = { PREV = { has_character = PRC_luo_ronghuan } is_character = PRC_luo_ronghuan }
+				AND = { PREV = { has_character = PRC_xu_xiangqian } is_character = PRC_xu_xiangqian }
+				AND = { PREV = { has_character = PRC_nie_rongzhen } is_character = PRC_nie_rongzhen }
+				AND = { PREV = { has_character = PRC_ye_jianying } is_character = PRC_ye_jianying }
+
+				# Founding senior generals
+				AND = { PREV = { has_character = fhj_xu_haidong } is_character = fhj_xu_haidong }
+				AND = { PREV = { has_character = fhj_huang_kecheng } is_character = fhj_huang_kecheng }
+				AND = { PREV = { has_character = PRC_chen_geng } is_character = PRC_chen_geng }
+				AND = { PREV = { has_character = fhj_tan_zheng } is_character = fhj_tan_zheng }
+				AND = { PREV = { has_character = PRC_ziao_jingguang } is_character = PRC_ziao_jingguang }
+				AND = { PREV = { has_character = PRC_zhang_yunyi } is_character = PRC_zhang_yunyi }
+				AND = { PREV = { has_character = PRC_luo_ruiqing } is_character = PRC_luo_ruiqing }
+				AND = { PREV = { has_character = fhj_luo_ruiqing } is_character = fhj_luo_ruiqing }
+				AND = { PREV = { has_character = PRC_wang_shusheng } is_character = PRC_wang_shusheng }
+
+				# Other historical additions
+				AND = { PREV = { has_character = fhj_wang_jinshan } is_character = fhj_wang_jinshan }
+				AND = { PREV = { has_character = PRC_zuo_quan } is_character = PRC_zuo_quan }
+				AND = { PREV = { has_character = fhj_peng_xuefeng } is_character = fhj_peng_xuefeng }
+				AND = { PREV = { has_character = fhj_wang_lushui } is_character = fhj_wang_lushui }
+				AND = { PREV = { has_character = fhj_zhang_yuanshou } is_character = fhj_zhang_yuanshou }
+				AND = { PREV = { has_character = fhj_zhu_rui } is_character = fhj_zhu_rui }
+				AND = { PREV = { has_character = fhj_wu_guozhang } is_character = fhj_wu_guozhang }
+				AND = { PREV = { has_character = fhj_li_xuerui } is_character = fhj_li_xuerui }
+				AND = { PREV = { has_character = fhj_cai_zhengguo } is_character = fhj_cai_zhengguo }
+
+				# Additional original-game army commanders
+				AND = { PREV = { has_character = PRC_mao_zedong } is_character = PRC_mao_zedong }
+				AND = { PREV = { has_character = PRC_zhang_guotao } is_character = PRC_zhang_guotao }
+				AND = { PREV = { has_character = PRC_bo_gu } is_character = PRC_bo_gu }
+				AND = { PREV = { has_character = PRC_li_zhen } is_character = PRC_li_zhen }
+				AND = { PREV = { has_character = PRC_otto_braun } is_character = PRC_otto_braun }
+				AND = { PREV = { has_character = PRC_zhang_zongxun } is_character = PRC_zhang_zongxun }
+				AND = { PREV = { has_character = PRC_xiao_ke } is_character = PRC_xiao_ke }
+				AND = { PREV = { has_character = PRC_cheng_zihua } is_character = PRC_cheng_zihua }
+				AND = { PREV = { has_character = PRC_zhang_qinqiu } is_character = PRC_zhang_qinqiu }
+			}
+		}
+		add_unit_leader_trait = PRC_survivor_of_the_long_march
+	}
+
+	# Zhang Dingcheng stayed to lead the Minxi guerrillas during the Long March.
+	if = {
+		limit = {
+			has_character = PRC_zhang_dingcheng
+			PRC_zhang_dingcheng = {
+				is_army_leader = yes
+				has_trait = PRC_survivor_of_the_long_march
+			}
+		}
+		PRC_zhang_dingcheng = { remove_unit_leader_trait = PRC_survivor_of_the_long_march }
+	}
+}

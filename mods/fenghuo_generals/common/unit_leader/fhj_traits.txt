@@ -1,0 +1,29 @@
+leader_traits = {
+	fhj_political_reorganization = {
+		type = land
+		trait_type = personality_trait
+		new_commander_weight = { factor = 0 }
+		modifier = { army_morale_factor = 0.05 }
+	}
+
+	fhj_base_building = {
+		type = land
+		trait_type = personality_trait
+		new_commander_weight = { factor = 0 }
+		modifier = { dig_in_speed_factor = 0.15 }
+	}
+
+	fhj_troop_training = {
+		type = land
+		trait_type = personality_trait
+		new_commander_weight = { factor = 0 }
+		modifier = { experience_gain_army_unit_factor = 0.10 }
+	}
+
+	fhj_independent_regiment = {
+		type = land
+		trait_type = personality_trait
+		new_commander_weight = { factor = 0 }
+		modifier = { equipment_capture = 0.03 }
+	}
+}

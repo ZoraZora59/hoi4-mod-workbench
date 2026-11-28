@@ -1,0 +1,29 @@
+fhj_fiction_rule = {
+	name = fhj_fiction_rule
+	group = fhj_rule_group
+	default = {
+		name = FHJ_OFF
+		text = fhj_rule_off
+		desc = fhj_fiction_off
+	}
+	option = {
+		name = FHJ_ON
+		text = fhj_rule_on
+		desc = fhj_fiction_on
+	}
+}
+
+fhj_casualties_rule = {
+	name = fhj_casualties_rule
+	group = fhj_rule_group
+	default = {
+		name = FHJ_OFF
+		text = fhj_rule_off
+		desc = fhj_casualties_off
+	}
+	option = {
+		name = FHJ_ON
+		text = fhj_rule_on
+		desc = fhj_casualties_on
+	}
+}

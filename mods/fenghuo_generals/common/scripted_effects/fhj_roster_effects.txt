@@ -1,0 +1,169 @@
+fhj_update_roster = {
+	if = {
+		limit = { NOT = { has_country_flag = fhj_roster_initialized } }
+		set_country_flag = fhj_roster_initialized
+		fhj_configure_zhu_de = yes
+		fhj_configure_peng_dehuai = yes
+		fhj_configure_lin_biao = yes
+		fhj_configure_liu_bocheng = yes
+		fhj_configure_luo_ronghuan = yes
+		fhj_configure_nie_rongzhen = yes
+		fhj_configure_ye_jianying = yes
+		fhj_configure_luo_ruiqing = yes
+		fhj_configure_zuo_quan = yes
+		log = "FHJ: PRC roster initialized"
+	}
+	if = {
+		limit = {
+			date > 1936.10.18
+			NOT = { has_country_flag = fhj_xu_ready }
+		}
+		set_country_flag = fhj_xu_ready
+		fhj_configure_xu_xiangqian = yes
+		fhj_configure_wang_shusheng = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = fhj_he_ready }
+			OR = {
+				has_country_flag = PRC_he_long_has_arrived
+				AND = {
+					NOT = { has_dlc = "No Compromise, No Surrender" }
+					date > 1936.10.21
+				}
+			}
+		}
+		set_country_flag = fhj_he_ready
+		fhj_configure_he_long = yes
+	}
+	if = {
+		limit = {
+			date > 1937.7.6
+			NOT = { has_country_flag = fhj_north_ready }
+			OR = {
+				fhj_at_war_with_japan = yes
+				date > 1939.8.31
+			}
+		}
+		set_country_flag = fhj_north_ready
+		fhj_configure_chen_geng = yes
+		fhj_configure_xiao_jinguang = yes
+	}
+	if = {
+		limit = {
+			date > 1937.12.24
+			NOT = { has_country_flag = fhj_south_ready }
+			OR = {
+				fhj_at_war_with_japan = yes
+				date > 1939.8.31
+			}
+		}
+		set_country_flag = fhj_south_ready
+		fhj_configure_chen_yi = yes
+		fhj_configure_su_yu = yes
+		fhj_configure_zhang_yunyi = yes
+	}
+	if = {
+		limit = {
+			date > 1938.1.1
+			NOT = { has_country_flag = fhj_school_ready }
+		}
+		set_country_flag = fhj_school_ready
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = fhj_resistance_contact }
+			fhj_northeast_contact = yes
+		}
+		set_country_flag = fhj_resistance_contact
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_resistance_contact
+			NOT = { has_country_flag = fhj_zhao_ready }
+			NOT = { fhj_zhao_governs_manchuria = yes }
+		}
+		set_country_flag = fhj_zhao_ready
+	}
+	if = {
+		limit = {
+			date > 1945.8.14
+			NOT = { has_country_flag = fhj_field_armies_ready }
+			OR = {
+				fhj_civil_war_front = yes
+				controls_state = 328
+				controls_state = 715
+				date > 1946.6.25
+			}
+		}
+		set_country_flag = fhj_field_armies_ready
+	}
+
+	fhj_upgrade_existing_commander_balance = yes
+	fhj_apply_commander_growth = yes
+	fhj_apply_long_march_experience = yes
+
+	if = {
+		limit = {
+			has_character = fhj_xu_guangda
+			has_country_flag = fhj_school_ready
+			NOT = { has_country_flag = fhj_armor_ready }
+			fhj_armored_formation_ready = yes
+		}
+		set_country_flag = fhj_armor_ready
+		fhj_xu_guangda = { add_unit_leader_trait = armor_officer }
+	}
+	if = {
+		limit = {
+			has_character = fhj_wang_jinshan
+			NOT = { has_country_flag = fhj_wang_jinshan_fortress }
+			fhj_wang_jinshan = { skill > 3 }
+		}
+		set_country_flag = fhj_wang_jinshan_fortress
+		fhj_wang_jinshan = {
+			add_unit_leader_trait = trait_engineer
+			add_unit_leader_trait = fortress_buster
+		}
+	}
+	if = {
+		limit = {
+			has_character = PRC_su_yu
+			has_country_flag = fhj_south_ready
+			NOT = { has_country_flag = fhj_suyu_infantry }
+			PRC_su_yu = {
+				is_army_leader = yes
+				skill > 4
+			}
+		}
+		set_country_flag = fhj_suyu_infantry
+		PRC_su_yu = {
+			add_unit_leader_trait = infantry_leader
+			add_unit_leader_trait = infantry_expert
+		}
+	}
+	if = {
+		limit = {
+			is_ai = no
+			date > 1937.8.21
+			fhj_at_war_with_japan = yes
+			has_game_rule = { rule = fhj_fiction_rule option = FHJ_ON }
+			NOT = { has_country_flag = fhj_factory_called }
+		}
+		set_country_flag = fhj_factory_called
+		country_event = { id = fhj.101 }
+	}
+	if = {
+		limit = {
+			has_character = fhj_li_yunlong
+			has_country_flag = fhj_li_yunlong_in_service
+			NOT = { has_country_flag = fhj_independent_regiment_ready }
+			fhj_li_yunlong = { skill > 3 }
+		}
+		set_country_flag = fhj_independent_regiment_ready
+		country_event = { id = fhj.102 }
+	}
+	if = {
+		limit = { has_game_rule = { rule = fhj_casualties_rule option = FHJ_ON } }
+		fhj_check_historical_casualties = yes
+	}
+}

@@ -1,0 +1,9 @@
+version="0.1.2"
+name="烽火将星"
+supported_version="1.20.*"
+tags={
+	"Historical"
+	"Events"
+}
+picture="thumbnail.png"
+remote_file_id="3847282388"

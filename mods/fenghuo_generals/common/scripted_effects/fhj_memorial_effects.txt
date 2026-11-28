@@ -1,0 +1,166 @@
+fhj_check_historical_casualties = {
+	if = {
+		limit = {
+			date > 1940.2.22
+			date < 1940.3.2
+			has_character = fhj_yang_jingyu
+			fhj_at_war_with_japan = yes
+			num_divisions_in_states = { count > 0 states = { 328 714 715 716 717 610 } }
+		}
+		retire_character = fhj_yang_jingyu
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.1 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1942.2.11
+			date < 1942.2.20
+			has_character = fhj_zhao_shangzhi
+			fhj_at_war_with_japan = yes
+			num_divisions_in_states = { count > 0 states = { 328 714 715 716 717 610 } }
+		}
+		retire_character = fhj_zhao_shangzhi
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.2 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1942.5.24
+			date < 1942.6.2
+			has_character = PRC_zuo_quan
+			fhj_at_war_with_japan = yes
+			num_divisions_in_states = { count > 0 states = { 615 614 1039 } }
+		}
+		retire_character = PRC_zuo_quan
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.3 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1944.9.10
+			date < 1944.9.19
+			has_character = fhj_peng_xuefeng
+			fhj_at_war_with_japan = yes
+			num_divisions_in_states = { count > 0 states = { 607 606 598 597 } }
+		}
+		retire_character = fhj_peng_xuefeng
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.4 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1945.12.12
+			date < 1945.12.21
+			has_character = fhj_wang_lushui
+			fhj_civil_war_front = yes
+			num_divisions_in_states = { count > 0 states = { 597 1038 598 } }
+		}
+		retire_character = fhj_wang_lushui
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.5 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1947.3.1
+			date < 1947.4.1
+			has_character = fhj_zhang_yuanshou
+			fhj_civil_war_front = yes
+			num_divisions_in_states = { count > 0 states = { 597 1038 } }
+		}
+		retire_character = fhj_zhang_yuanshou
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1947.6.22
+			date < 1947.7.1
+			has_character = fhj_ma_renxing
+			fhj_civil_war_front = yes
+			num_divisions_in_states = { count > 0 states = { 328 715 714 } }
+		}
+		retire_character = fhj_ma_renxing
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.7 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1948.9.30
+			date < 1948.10.9
+			has_character = fhj_zhu_rui
+			fhj_civil_war_front = yes
+			num_divisions_in_states = { count > 0 states = { 715 716 610 } }
+		}
+		retire_character = fhj_zhu_rui
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.8 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1951.10.5
+			date < 1951.10.14
+			has_character = fhj_wu_guozhang
+			fhj_korean_front = yes
+		}
+		retire_character = fhj_wu_guozhang
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.9 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1951.7.17
+			date < 1951.7.26
+			has_character = fhj_li_xuerui
+			fhj_korean_front = yes
+		}
+		retire_character = fhj_li_xuerui
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.10 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1953.3.20
+			date < 1953.3.29
+			has_character = fhj_rao_huitan
+			fhj_korean_front = yes
+		}
+		retire_character = fhj_rao_huitan
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.11 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1953.4.11
+			date < 1953.4.20
+			has_character = fhj_cai_zhengguo
+			fhj_korean_front = yes
+		}
+		retire_character = fhj_cai_zhengguo
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = fhj_memorial.12 }
+		}
+	}
+}

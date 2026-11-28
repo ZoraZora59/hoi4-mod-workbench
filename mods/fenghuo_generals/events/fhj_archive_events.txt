@@ -1,0 +1,37 @@
+add_namespace = fhj_archive
+
+country_event = {
+	id = fhj_archive.1
+	title = fhj_read_marshals
+	desc = fhj_archive.1.desc
+	is_triggered_only = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_close_file }
+}
+
+country_event = {
+	id = fhj_archive.2
+	title = fhj_read_generals
+	desc = fhj_archive.2.desc
+	is_triggered_only = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_close_file }
+}
+
+country_event = {
+	id = fhj_archive.3
+	title = fhj_read_resistance
+	desc = fhj_archive.3.desc
+	is_triggered_only = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_close_file }
+}
+
+country_event = {
+	id = fhj_archive.4
+	title = fhj_read_korea
+	desc = fhj_archive.4.desc
+	is_triggered_only = yes
+	trigger = { original_tag = PRC }
+	option = { name = fhj_close_file }
+}

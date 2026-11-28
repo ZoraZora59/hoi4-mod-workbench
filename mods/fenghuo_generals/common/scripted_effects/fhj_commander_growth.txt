@@ -1,0 +1,82 @@
+fhj_apply_commander_growth = {
+	# Apply the opening adjustment once to both new campaigns and existing 0.1.0 saves.
+	if = {
+		limit = {
+			has_character = fhj_xu_haidong
+			NOT = { has_country_flag = fhj_balance_xu_haidong }
+			fhj_xu_haidong = { is_army_leader = yes }
+		}
+		fhj_xu_haidong = {
+		fhj_raise_commander_level_only = yes
+			add_defense = 1
+			add_planning = 1
+			add_logistics = 1
+		}
+		set_country_flag = fhj_balance_xu_haidong
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_north_ready
+			has_character = PRC_peng_dehuai
+			PRC_peng_dehuai = {
+				is_army_leader = yes
+				has_trait = infantry_leader
+				NOT = { has_trait = infantry_expert }
+				NOT = { has_trait = ambusher }
+			}
+		}
+		PRC_peng_dehuai = { add_unit_leader_trait = infantry_expert }
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_north_ready
+			has_character = PRC_lin_biao
+			PRC_lin_biao = {
+				is_army_leader = yes
+				NOT = { has_trait = infantry_leader }
+			}
+		}
+		PRC_lin_biao = { add_unit_leader_trait = infantry_leader }
+	}
+	if = {
+		limit = {
+			has_country_flag = fhj_field_armies_ready
+			has_country_flag = fhj_configured_su_yu
+			has_character = PRC_su_yu
+			NOT = { has_country_flag = fhj_balance_su_yu }
+			PRC_su_yu = { is_army_leader = yes }
+		}
+		PRC_su_yu = {
+			add_attack = 1
+			add_defense = 1
+			add_planning = 1
+		}
+		set_country_flag = fhj_balance_su_yu
+	}
+}
+
+# The engine distributes skill points at level-up. Restore the prior four skills before
+# applying the explicit balance deltas, including in campaigns with already trained leaders.
+fhj_raise_commander_level_only = {
+	set_temp_variable = { fhj_previous_attack = attack_skill_level }
+	set_temp_variable = { fhj_previous_defense = defense_skill_level }
+	set_temp_variable = { fhj_previous_planning = planning_skill_level }
+	set_temp_variable = { fhj_previous_logistics = logistics_skill_level }
+	add_skill_level = 1
+	while_loop_effect = {
+		limit = { check_variable = { attack_skill_level > fhj_previous_attack } }
+		add_attack = -1
+	}
+	while_loop_effect = {
+		limit = { check_variable = { defense_skill_level > fhj_previous_defense } }
+		add_defense = -1
+	}
+	while_loop_effect = {
+		limit = { check_variable = { planning_skill_level > fhj_previous_planning } }
+		add_planning = -1
+	}
+	while_loop_effect = {
+		limit = { check_variable = { logistics_skill_level > fhj_previous_logistics } }
+		add_logistics = -1
+	}
+}
