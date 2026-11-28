@@ -1,0 +1,16 @@
+add_namespace = workbench_probe
+
+country_event = {
+	id = workbench_probe.1
+	title = workbench_probe.1.t
+	desc = workbench_probe.1.d
+	is_triggered_only = yes
+
+	immediate = {
+		log = "WORKBENCH_PROBE_EVENT_LOADED"
+	}
+
+	option = {
+		name = workbench_probe.1.a
+	}
+}

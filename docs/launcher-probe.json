@@ -1,0 +1,17 @@
+{
+  "displayName": "[本地测试] HOI4 工作台",
+  "source": "local",
+  "status": "ready_to_play",
+  "version": "0.1.0",
+  "requiredVersion": "1.20.*",
+  "gameRegistryId": "mod/workbench_probe.mod",
+  "installedGame": "1.20.1.0 (724a)",
+  "launcherVersion": "2026.14",
+  "collected": "2026-11-28",
+  "sourceSha256": {
+    "descriptor.mod": "130af0608b61fa94db65aa131be25e14083242c2a3613ab475f5f3f57bf4616d",
+    "events/workbench_probe_events.txt": "17ea01f8e260a5853ec4211ae540c8685bd12d7806edf487e2bf27c31b1ad289",
+    "localisation/english/workbench_probe_l_english.yml": "f733907760f5fe5c34ff1ff5fd6dc2dc1c1dbb6fd56b9703afe0497f2deab407",
+    "localisation/simp_chinese/workbench_probe_l_simp_chinese.yml": "63443d5dd4b829484041bbe4202eac80e977318a6a8bc7c74ef27dd6cdb1fdd2"
+  }
+}

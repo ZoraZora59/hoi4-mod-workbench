@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ workbench_probe.1.t:0 "工作台测试"
+ workbench_probe.1.d:0 "游戏已载入测试事件，并显示了它的简体中文文本。"
+ workbench_probe.1.a:0 "关闭"

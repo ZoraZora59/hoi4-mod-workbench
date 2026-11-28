@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.mod text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.dds binary
+*.tga binary
+*.bmp binary
+*.png binary
+*.ogg binary
+*.mesh binary
+*.anim binary

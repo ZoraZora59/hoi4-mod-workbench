@@ -1,0 +1,4 @@
+﻿l_english:
+ workbench_probe.1.t:0 "Workbench test"
+ workbench_probe.1.d:0 "The game has loaded the test event and its English text."
+ workbench_probe.1.a:0 "Close"
