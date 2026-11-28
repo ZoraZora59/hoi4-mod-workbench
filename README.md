@@ -36,6 +36,18 @@ py -3.12 -X utf8 tools/hoi4.py link industry_notes
 
 第二个作品换用另一标识，重复上述步骤。每个作品使用自己的编辑器工作区和开发播放集。查看示例时可以直接打开 [示例编辑器工作区](.local/workbench_probe.code-workspace)。在另一台电脑上运行 `editor` 和 `link` 可重新生成本机文件。
 
+## 查询脚本用法
+
+在项目目录运行 `lookup` 可查看当前安装版本随附的文档原文、作用域或修正分类，以及最多三个不同原版文件中的用例。文件路径相对于输出中的游戏目录，行号从 1 开始。
+
+```powershell
+py -3.12 -X utf8 tools/hoi4.py lookup add_timed_idea
+py -3.12 -X utf8 tools/hoi4.py lookup production_speed_arms_factory_factor
+py -3.12 -X utf8 tools/hoi4.py lookup resistance_target --json
+```
+
+查询覆盖效果、触发器和修正。同名条目分别列出，具体修正名会与文档列出的适用类型核对。用例来自游戏及 DLC 的 `events/`、`common/` 和 `history/` 散装文本脚本，不含压缩包。名称只在原版脚本中出现时，仍可查看用例。`--json` 分别返回文档条目 `entries` 和脚本用例 `examples`。两者都为空时，命令返回退出码 1，并尽可能给出拼写建议。
+
 ## 开发资料
 
 | 要做的事 | 从这里开始 |

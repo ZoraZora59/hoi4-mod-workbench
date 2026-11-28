@@ -214,6 +214,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("doctor", help="显示本机游戏版本、文档和注册位置")
+    reference = commands.add_parser("lookup", help="查询本机效果、触发器、修正说明和原版脚本用例")
+    reference.add_argument("name", help="脚本标识符，例如 add_timed_idea")
+    reference.add_argument("--json", action="store_true", help="输出 UTF-8 JSON，文件行号从 1 开始")
     create = commands.add_parser("new", help="创建独立的空白模组")
     create.add_argument("slug")
     create.add_argument("title")
@@ -222,6 +225,18 @@ def main():
                             ("editor", "生成单模组 VS Code 工作区")):
         commands.add_parser(name, help=help_text).add_argument("slug")
     args = parser.parse_args()
+    if args.action == "lookup":
+        from hoi4_lookup import lookup, print_lookup
+
+        game = game_path()
+        result = lookup(game, game_settings(game)["version"], args.name)
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            print_lookup(result)
+        if not result["entries"] and not result["examples"]:
+            sys.exit(1)
+        return
     if args.action == "doctor":
         game = game_path()
         print(f"游戏：{game}\n版本：{game_settings(game)['version']}\n用户目录：{user_path()}"
