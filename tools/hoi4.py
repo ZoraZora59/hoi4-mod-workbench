@@ -217,6 +217,14 @@ def main():
     reference = commands.add_parser("lookup", help="查询本机效果、触发器、修正说明和原版脚本用例")
     reference.add_argument("name", help="脚本标识符，例如 add_timed_idea")
     reference.add_argument("--json", action="store_true", help="输出 UTF-8 JSON，文件行号从 1 开始")
+    logs = commands.add_parser("logs", help="保存对照日志，查看某个模组测试后新增的诊断")
+    log_actions = logs.add_subparsers(dest="log_action", required=True)
+    baseline = log_actions.add_parser("baseline", help="为模组保存当前对照运行的日志")
+    baseline.add_argument("slug", help="项目内的模组目录名")
+    baseline.add_argument("--replace", action="store_true", help="用当前对照运行替换已保存的快照")
+    diff = log_actions.add_parser("diff", help="对比当前日志和此模组已保存的对照")
+    diff.add_argument("slug", help="项目内的模组目录名")
+    diff.add_argument("--json", action="store_true", help="输出包含原始记录、次数和行号的 JSON")
     create = commands.add_parser("new", help="创建独立的空白模组")
     create.add_argument("slug")
     create.add_argument("title")
@@ -225,6 +233,37 @@ def main():
                             ("editor", "生成单模组 VS Code 工作区")):
         commands.add_parser(name, help=help_text).add_argument("slug")
     args = parser.parse_args()
+    if args.action == "logs":
+        from hoi4_logs import capture, diff_logs, load_baseline, print_diff, save_baseline
+
+        try:
+            mod = mod_path(args.slug)
+            descriptor = (mod / "descriptor.mod").read_text("utf-8-sig")
+            path = ROOT / ".local" / "logs" / mod.name / "baseline.json"
+            if args.log_action == "diff":
+                base = load_baseline(path, mod.name)
+            now = capture(user_path(), game_settings(game_path())["version"], mod.name)
+            if args.log_action == "baseline":
+                save_baseline(path, now, args.replace)
+                print(f"已保存 {mod.name} 的对照日志：{', '.join(now['files'])}\n"
+                      f"来源：{Path(now['user_dir']) / 'logs'}\n快照：{path}")
+                return
+            targets = {f"mod/{mod.name}.mod"}
+            targets.update(f"mod/ugc_{v}.mod" for v in values(descriptor, "remote_file_id"))
+            report = diff_logs(base, now, mod, targets)
+        except (OSError, ValueError, KeyError) as exc:
+            if getattr(args, "json", False):
+                print(json.dumps({"error": str(exc)}, ensure_ascii=False))
+            else:
+                print(f"错误：{exc}", file=sys.stderr)
+            sys.exit(2)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print_diff(report)
+        if not report["complete"]:
+            sys.exit(2)
+        sys.exit(1 if report["changes"] else 0)
     if args.action == "lookup":
         from hoi4_lookup import lookup, print_lookup
 
