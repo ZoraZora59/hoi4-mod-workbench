@@ -117,7 +117,7 @@ fhj_update_roster = {
 	fhj_apply_long_march_experience = yes
 	if = {
 		limit = { has_capitulated = no }
-		fhj_update_war_training = yes
+		fhj_award_late_war_training = yes
 	}
 
 	if = {

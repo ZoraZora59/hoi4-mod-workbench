@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 try:
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageDraw, ImageFilter, ImageOps
 except ImportError:
     raise SystemExit("请先安装肖像导出的依赖：python -m pip install Pillow==13.0.0")
 
@@ -34,6 +34,42 @@ def crop(image, box):
             or not (0 <= box[0] < box[2] <= image.width and 0 <= box[1] < box[3] <= image.height)):
         raise ValueError(f"裁切框须为 {image.width}×{image.height} 图内的像素矩形 [左, 上, 右, 下]")
     return image.crop(box)
+
+
+def officer_small_portrait(source, focus):
+    """Leave the role glyph to the game and put the paper under its anchor."""
+    scale = 4
+    size = tuple(length * scale for length in SMALL)
+    canvas = Image.new("RGBA", size)
+    frame = Image.new("RGBA", size)
+    paper = Image.new("RGBA", size)
+
+    def px(*coordinates):
+        return tuple(coordinate * scale for coordinate in coordinates)
+
+    draw = ImageDraw.Draw(frame)
+    draw.rectangle(px(4, 5, 42, 58), fill="#181c1c", outline="#646b6b", width=scale)
+    draw.line(px(5, 57, 5, 6, 41, 6), fill="#8a8d86", width=scale)
+    draw.rectangle(px(6, 7, 40, 56), fill="#383c3c")
+    # Preserve the approved square crop's vertical framing inside the narrower frame.
+    square_crop = ImageOps.fit(source, size, Image.Resampling.LANCZOS, centering=focus)
+    photo = ImageOps.fit(square_crop, px(33, 48), Image.Resampling.LANCZOS)
+    frame.paste(photo, px(7, 8))
+
+    draw = ImageDraw.Draw(paper)
+    draw.rectangle(px(32, 28, 61, 59), fill="#decaa3", outline="#8f7855", width=scale)
+    draw.line(px(33, 58, 33, 29, 60, 29), fill="#e9d8b6", width=scale)
+    draw.line(px(36, 32, 45, 32), fill="#9f8c6b", width=scale)
+    draw.line(px(47, 32, 53, 32), fill="#b3a082", width=scale)
+    draw.line(px(36, 35, 41, 35), fill="#ad9977", width=scale)
+
+    for layer, angle, center_xy in ((frame, 4, px(23, 32)), (paper, -5, px(47, 44))):
+        layer = layer.rotate(angle, Image.Resampling.BICUBIC, center=center_xy)
+        shadow = Image.new("RGBA", size)
+        shadow.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(1.4 * scale)))
+        canvas.alpha_composite(shadow, dest=px(1, 2))
+        canvas.alpha_composite(layer)
+    return canvas.resize(SMALL, Image.Resampling.LANCZOS)
 
 
 def dds(image):
@@ -70,12 +106,16 @@ def named_portraits(slugs):
             large = ImageOps.fit(master, LARGE, Image.Resampling.LANCZOS,
                                  centering=center(recipe["large_center"]))
             if "small_from_large" in recipe:
-                # Seven portraits were cropped a second time before DDS compression.
-                small = ImageOps.fit(crop(large, recipe["small_from_large"]), SMALL,
-                                     Image.Resampling.LANCZOS)
+                small_source = crop(large, recipe["small_from_large"])
+                small_focus = (0.5, 0.5)
             else:
-                small = ImageOps.fit(master, SMALL, Image.Resampling.LANCZOS,
-                                     centering=center(recipe["small_center"]))
+                small_source = master
+                small_focus = center(recipe["small_center"])
+            if recipe.get("scientist", False):
+                small = ImageOps.fit(small_source, SMALL, Image.Resampling.LANCZOS,
+                                     centering=small_focus)
+            else:
+                small = officer_small_portrait(small_source, small_focus)
         textures[f"{slug}_large.dds"] = dds(large)
         textures[f"{slug}_small.dds"] = dds(small)
     return textures

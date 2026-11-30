@@ -23,7 +23,9 @@ $portraitPython = './.local/portrait-env/Scripts/python.exe'
 & $portraitPython tools/hoi4_portraits.py --check
 ```
 
-游戏使用 [156×210 的将领大图和 65×67 的任命栏小图](../../../mods/fenghuo_generals/gfx/leaders/fhj/)。如需调整取景，编辑 [crops.json](crops.json)。`large_center` 和 `small_center` 分别控制从母稿裁切时水平、垂直方向的位置，取值从 0 到 1。`small_from_large` 使用未压缩大图的像素坐标，顺序为左、上、右、下。
+游戏使用 [156×210 的将领大图和 65×67 的任命栏小图](../../../mods/fenghuo_generals/gfx/leaders/fhj/)。具名军官的小图带透明相框和职务纸卡，纸卡上的职务符号由游戏叠加。军官获得新的顾问职务时仍使用同一张小图。两位科学家在清单中标为 `scientist`，使用研究界面的平裁小图。
+
+如需调整取景，编辑 [crops.json](crops.json)。`large_center` 和 `small_center` 分别控制从母稿裁切时水平、垂直方向的位置，取值从 0 到 1。`small_from_large` 使用未压缩大图的像素坐标，顺序为左、上、右、下。
 
 提交头像修改时，一起提交母稿、改动过的裁切参数和游戏目录内的成对 DDS。新增具名人物还需要注册大小图的 GFX、在人物脚本或招募效果中绑定，并更新来源清单。[GFX 注册目录](../../../mods/fenghuo_generals/interface/) · [模组人物脚本](../../../mods/fenghuo_generals/common/)
 

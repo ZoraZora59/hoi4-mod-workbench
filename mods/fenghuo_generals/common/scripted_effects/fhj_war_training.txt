@@ -35,28 +35,7 @@ fhj_gain_campaign_levels = {
 	}
 }
 
-fhj_update_war_training = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = fhj_resistance_training_notified }
-			fhj_at_war_with_japan = yes
-		}
-		set_country_flag = fhj_resistance_training_notified
-		country_event = { id = fhj.105 }
-	}
-	if = {
-		limit = {
-			NOT = { has_country_flag = fhj_civil_training_notified }
-			any_enemy_country = {
-				OR = {
-					tag = CHI
-					has_cosmetic_tag = CHI_warlord_leader
-				}
-			}
-		}
-		set_country_flag = fhj_civil_training_notified
-		country_event = { id = fhj.106 }
-	}
+fhj_award_late_war_training = {
 	if = {
 		limit = { has_country_flag = fhj_resistance_training }
 		fhj_award_resistance_training = yes

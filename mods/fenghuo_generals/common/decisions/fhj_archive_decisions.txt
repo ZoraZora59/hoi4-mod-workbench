@@ -35,6 +35,49 @@ fhj_personnel = {
 		complete_effect = { country_event = { id = fhj_archive.4 } }
 	}
 
+	fhj_resistance_training_decision = {
+		icon = generic_military
+		visible = {
+			has_capitulated = no
+			NOT = { has_country_flag = fhj_resistance_training }
+			fhj_at_war_with_japan = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = fhj_war_training_tt
+			hidden_effect = {
+				set_country_flag = fhj_resistance_training
+				fhj_award_resistance_training = yes
+			}
+		}
+	}
+
+	fhj_civil_training_decision = {
+		icon = generic_military
+		visible = {
+			has_capitulated = no
+			NOT = { has_country_flag = fhj_civil_training }
+			any_enemy_country = {
+				OR = {
+					tag = CHI
+					has_cosmetic_tag = CHI_warlord_leader
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = fhj_war_training_tt
+			hidden_effect = {
+				set_country_flag = fhj_civil_training
+				fhj_award_civil_training = yes
+			}
+		}
+	}
+
 	fhj_transfer_xiao_to_navy = {
 		icon = generic_naval
 		visible = {
