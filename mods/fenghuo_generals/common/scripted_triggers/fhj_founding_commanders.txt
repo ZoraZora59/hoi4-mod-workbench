@@ -1,0 +1,39 @@
+# Character scope inside every_unit_leader. Guard DLC-dependent IDs before resolving them.
+fhj_is_founding_commander = {
+	OR = {
+		# Founding marshals
+		AND = { PREV = { has_character = PRC_zhu_de } is_character = PRC_zhu_de }
+		AND = { PREV = { has_character = PRC_peng_dehuai } is_character = PRC_peng_dehuai }
+		AND = { PREV = { has_character = PRC_lin_biao } is_character = PRC_lin_biao }
+		AND = { PREV = { has_character = PRC_liu_bocheng } is_character = PRC_liu_bocheng }
+		AND = { PREV = { has_character = PRC_he_long } is_character = PRC_he_long }
+		AND = { PREV = { has_character = PRC_chen_yi } is_character = PRC_chen_yi }
+		AND = { PREV = { has_character = PRC_luo_ronghuan } is_character = PRC_luo_ronghuan }
+		AND = { PREV = { has_character = PRC_xu_xiangqian } is_character = PRC_xu_xiangqian }
+		AND = { PREV = { has_character = PRC_nie_rongzhen } is_character = PRC_nie_rongzhen }
+		AND = { PREV = { has_character = PRC_ye_jianying } is_character = PRC_ye_jianying }
+
+		# Senior generals (Luo Ruiqing has two mutually exclusive character IDs).
+		AND = { PREV = { has_character = PRC_su_yu } is_character = PRC_su_yu }
+		AND = { PREV = { has_character = fhj_xu_haidong } is_character = fhj_xu_haidong }
+		AND = { PREV = { has_character = fhj_huang_kecheng } is_character = fhj_huang_kecheng }
+		AND = { PREV = { has_character = PRC_chen_geng } is_character = PRC_chen_geng }
+		AND = { PREV = { has_character = fhj_tan_zheng } is_character = fhj_tan_zheng }
+		AND = { PREV = { has_character = PRC_ziao_jingguang } is_character = PRC_ziao_jingguang }
+		AND = { PREV = { has_character = PRC_zhang_yunyi } is_character = PRC_zhang_yunyi }
+		AND = { PREV = { has_character = PRC_luo_ruiqing } is_character = PRC_luo_ruiqing }
+		AND = { PREV = { has_character = fhj_luo_ruiqing } is_character = fhj_luo_ruiqing }
+		AND = { PREV = { has_character = PRC_wang_shusheng } is_character = PRC_wang_shusheng }
+		AND = { PREV = { has_character = fhj_xu_guangda } is_character = fhj_xu_guangda }
+
+		# Other founding officers on the mod and vanilla PRC command rosters.
+		AND = { PREV = { has_character = fhj_wang_jinshan } is_character = fhj_wang_jinshan }
+		AND = { PREV = { has_character = PRC_xiao_ke } is_character = PRC_xiao_ke }
+		AND = { PREV = { has_character = PRC_zhang_zongxun } is_character = PRC_zhang_zongxun }
+		AND = { PREV = { has_character = PRC_ulanhu } is_character = PRC_ulanhu }
+		AND = { PREV = { has_character = PRC_lu_sheng } is_character = PRC_lu_sheng }
+		AND = { PREV = { has_character = PRC_li_zhen } is_character = PRC_li_zhen }
+		AND = { PREV = { has_character = PRC_su_zhenhua } is_character = PRC_su_zhenhua }
+		AND = { PREV = { has_character = PRC_rao_shoukun } is_character = PRC_rao_shoukun }
+	}
+}

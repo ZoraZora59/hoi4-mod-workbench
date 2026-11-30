@@ -1,0 +1,52 @@
+fhj_update_fiction_victory = {
+	# Keep participation only through the first daily check after peace.
+	# A separate Chinese or Allied victory years later cannot qualify PRC.
+	if = {
+		limit = { has_war_with = JAP has_capitulated = no }
+		if = {
+			limit = { NOT = { has_country_flag = fhj_resistance_front_active } }
+			set_country_flag = fhj_resistance_front_active
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = fhj_resistance_front_active }
+		if = {
+			limit = {
+				has_capitulated = no
+				fhj_recent_japanese_surrender = yes
+			}
+			set_country_flag = fhj_won_japan_settlement
+		}
+		clr_country_flag = fhj_resistance_front_active
+	}
+	if = {
+		limit = {
+			has_capitulated = no
+			NOT = { is_subject_of = JAP }
+			OR = {
+				AND = {
+					has_country_flag = fhj_japan_capitulated_to_our_side
+					JAP = { has_capitulated = yes }
+				}
+				AND = {
+					NOT = { fhj_at_war_with_japan = yes }
+					OR = {
+						has_country_flag = fhj_won_japan_conference
+						has_country_flag = fhj_won_japan_settlement
+						has_country_flag = achievement_JAP_sue_for_peace_CHI_completed
+						AND = {
+							NOT = { has_country_flag = fhj_victory_history_checked }
+							fhj_legacy_japan_victory = yes
+						}
+					}
+				}
+			}
+		}
+		set_country_flag = fhj_victory_event_sent
+		country_event = { id = fhj.104 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = fhj_victory_history_checked } }
+		set_country_flag = fhj_victory_history_checked
+	}
+}

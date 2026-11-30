@@ -1,0 +1,26 @@
+# wtt_japan.126 puts the acceptance flag on the current Chinese leader.
+# A different Chinese participant can receive the same settlement.
+fhj_recent_japanese_surrender = {
+	OR = {
+		any_country = {
+			has_country_flag = { flag = achievement_JAP_sue_for_peace_CHI_completed days < 30 }
+		}
+		has_global_flag = { flag = JAP_surrendered_through_their_focus_flag days < 30 }
+	}
+}
+
+# Older campaigns have no conference callback on record. The original
+# factory call proves PRC was in the resistance even when Li was declined.
+fhj_legacy_japan_victory = {
+	has_country_flag = fhj_factory_called
+	OR = {
+		owns_state = 282 # Kanto, including Tokyo
+		JAP = { is_subject_of = PRC }
+		AND = {
+			# wtt_japan.127 also sets a two-year Japanese truce with PRC:
+			# this survives the postwar breakup of the United Front.
+			has_truce_with = JAP
+			any_country = { has_country_flag = achievement_JAP_sue_for_peace_CHI_completed }
+		}
+	}
+}

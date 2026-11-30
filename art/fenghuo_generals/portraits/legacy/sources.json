@@ -1,0 +1,220 @@
+{
+  "generic_officers": {
+    "file": "generic-officers-atlas.png",
+    "source_file": "exec-f5b19c26-6624-4a6b-a9f6-396163b13e32.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "d2c760d9f0eaa44bfd61458dfa5e3f11ed7815b419a19233a1be65d8ab3e537c",
+    "bytes": 2804247,
+    "layout": "4 columns by 3 rows, left-to-right; first 2 rows male 01-08, final row female 01-04.",
+    "recipe": "Inset two pixels from each rounded tile boundary. Pillow 13 ImageOps.fit to large (156,210) with LANCZOS centering (0.5,0.5), and separately small (65,67) centering (0.5,0.03). Save as RGBA DDS DXT5. Vertical centering does not affect the large variant because the inset tile is fitted by its full height.",
+    "portraits": [
+      {
+        "name": "male_01",
+        "row": 1,
+        "column": 1,
+        "source_box_xyxy_exclusive": [
+          2,
+          2,
+          312,
+          416
+        ],
+        "dds_sha256": {
+          "male_01.dds": "0d3a77f557185f175e497a59523286ff7eb3763381e9de9f831bb94c5cce1715",
+          "male_01_small.dds": "cbca55d634d039201f77be87e4465332502acdb994f5dae837b6fe1dc932e94c"
+        }
+      },
+      {
+        "name": "male_02",
+        "row": 1,
+        "column": 2,
+        "source_box_xyxy_exclusive": [
+          316,
+          2,
+          625,
+          416
+        ],
+        "dds_sha256": {
+          "male_02.dds": "009cb251746e961cc316f06c9803026a15aa32075d4301e505047f7821950268",
+          "male_02_small.dds": "77b364f4a4d3c3e45f0e7c3f2f33ac2919b40579ec21aaca15baa2249e46e8bc"
+        }
+      },
+      {
+        "name": "male_03",
+        "row": 1,
+        "column": 3,
+        "source_box_xyxy_exclusive": [
+          629,
+          2,
+          938,
+          416
+        ],
+        "dds_sha256": {
+          "male_03.dds": "e8bc4683a1fd9f9f193caf62a1b7034f7e2feddee53e219e1ee1a04f12e14254",
+          "male_03_small.dds": "0db6759688a8f3bb7e5d4a08766e777c0f9ce947e1f9ed8bd0a25886a936ee1e"
+        }
+      },
+      {
+        "name": "male_04",
+        "row": 1,
+        "column": 4,
+        "source_box_xyxy_exclusive": [
+          942,
+          2,
+          1252,
+          416
+        ],
+        "dds_sha256": {
+          "male_04.dds": "a70a77d5521d4f84154142fc58c8b5f1a935b5b14d51ac71a8ec5000586b8c75",
+          "male_04_small.dds": "2ec7ad0f9b96ae06439c286f79e27729e4da838b754da0f8e9011f7494f53b41"
+        }
+      },
+      {
+        "name": "male_05",
+        "row": 2,
+        "column": 1,
+        "source_box_xyxy_exclusive": [
+          2,
+          420,
+          312,
+          834
+        ],
+        "dds_sha256": {
+          "male_05.dds": "bee7a22fae057f00ddb846803b1abe59625c19b1b1f06825f06816ad5daa0ddb",
+          "male_05_small.dds": "aee30afee020637a7cc110aa6d11ed568c87e22f5a37f85675fbf3ad9d0a0d84"
+        }
+      },
+      {
+        "name": "male_06",
+        "row": 2,
+        "column": 2,
+        "source_box_xyxy_exclusive": [
+          316,
+          420,
+          625,
+          834
+        ],
+        "dds_sha256": {
+          "male_06.dds": "a130e3634857ef770e82b9de5ac069e0a60d4d5cb574760a68f644df76c0e8d9",
+          "male_06_small.dds": "dbc6b4bade198e65f24e538cc8cf169973bc535828411009cf26041c6cd1bad1"
+        }
+      },
+      {
+        "name": "male_07",
+        "row": 2,
+        "column": 3,
+        "source_box_xyxy_exclusive": [
+          629,
+          420,
+          938,
+          834
+        ],
+        "dds_sha256": {
+          "male_07.dds": "98d090b5dbb8452fa5acfd585954dafdbaa8bea3d8e87fc613b74efb63600bb4",
+          "male_07_small.dds": "204a54eaa74ba164c4de7521fada549a319e8119c48a5a32e518d7b083978aed"
+        }
+      },
+      {
+        "name": "male_08",
+        "row": 2,
+        "column": 4,
+        "source_box_xyxy_exclusive": [
+          942,
+          420,
+          1252,
+          834
+        ],
+        "dds_sha256": {
+          "male_08.dds": "f58d76fbe3f3384501702b01b9d2c043269002e504a1f636bb761b16ca612451",
+          "male_08_small.dds": "f4bf6a6db5ba4a34c8260da9e4b49f37342fef909fa2ae044d8e737b83c9a987"
+        }
+      },
+      {
+        "name": "female_01",
+        "row": 3,
+        "column": 1,
+        "source_box_xyxy_exclusive": [
+          2,
+          838,
+          312,
+          1252
+        ],
+        "dds_sha256": {
+          "female_01.dds": "01bbe6d03334e917c43dd22d0b2f42588d70a3b737b333f7e47e04f619b5b7f0",
+          "female_01_small.dds": "47d82262c724b89b1961471a67f4a441f4b314c1883b66ce8f3b51dc775ae2c3"
+        }
+      },
+      {
+        "name": "female_02",
+        "row": 3,
+        "column": 2,
+        "source_box_xyxy_exclusive": [
+          316,
+          838,
+          625,
+          1252
+        ],
+        "dds_sha256": {
+          "female_02.dds": "72c7b1f69e3be39b91994e7bf7a7c930ca09ed52eedae2c55dc201e8c9accfec",
+          "female_02_small.dds": "6d16251c3fa7898ca38a70d4d355a63fb09f32a7b00071dbe10f1ab96847bbb5"
+        }
+      },
+      {
+        "name": "female_03",
+        "row": 3,
+        "column": 3,
+        "source_box_xyxy_exclusive": [
+          629,
+          838,
+          938,
+          1252
+        ],
+        "dds_sha256": {
+          "female_03.dds": "43ce6649f11304a2a9afac6547185724f271b3237a0a5ab40bcd0608d0fc06c6",
+          "female_03_small.dds": "eb0246ed14e3b163c0c3ba020290f3bc2c784c34c15b63c0b22a70c0492a9668"
+        }
+      },
+      {
+        "name": "female_04",
+        "row": 3,
+        "column": 4,
+        "source_box_xyxy_exclusive": [
+          942,
+          838,
+          1252,
+          1252
+        ],
+        "dds_sha256": {
+          "female_04.dds": "2657a6fc0efa4cfc48b09223da5cd94e8e93b75270eb18884a4945096dcdc831",
+          "female_04_small.dds": "df93619aecd1634c8abac510fe0dcb8f25bd3ba7dfebf89d8066ffb9f4fe44ec"
+        }
+      }
+    ],
+    "centering": [
+      0.5,
+      0.03
+    ],
+    "original_large_centering": [
+      0.5,
+      0.5
+    ],
+    "original_prompt": "Use case: historical-scene. Create ONE finished original character portrait texture atlas for a historical 1930s–1940s Chinese military grand-strategy game. EXACTLY FOUR equally wide columns and THREE equally tall rows (4 by 3 = TWELVE fictional Chinese officers), each cell a VERTICAL 3:4 portrait, total image almost SQUARE. Top and middle rows contain only men, bottom row only women. Grid boundaries exactly x25%,50%,75% and y33.333%,66.667%. All cells edge-to-edge, full bleed, absolutely no gaps, labels, border lines, lettering, captions, symbols or stamps. Paint each independently, twelve different adult Chinese faces, clearly recognizable at 65px. Historically credible period: practical gray-blue or drab khaki worn cotton stand-collar field jackets, modest period shirt collars, Chinese cloth military caps, simple wool winter wear, documentary civilian wartime studios. No helmet, brass, epaulettes, flags, emblems, weapons, shiny fake-looking uniforms, glamour, theatrical makeup, actor/public figure or national leader likeness, no tracing/recreating historical game artwork. Rich, subdued original hand-painted realism: warm matte skin, tactile rough cotton, sensitive gouache/oil rendering, natural window light with cool warm contrast, softly brushed flat tonal sage, slate, ochre or dark taupe independent backgrounds. Sufficient value/light contrast between face and backdrop. In each cell align in the horizontal CENTER face + head + shoulders visible to mid chest, cropped square-on. Full hair or cap comfortably inside every cell, top margin ~4–7% and eyes approx 35–40% of each panel; all faces at similar scale. Make the portraits human and diverse:\nTop row left to right:\n1) 52-year-old male, angular long face, faint short salt-and-pepper moustache under nose, bareheaded with side-parted receding grey-black hair, khaki jacket, thoughtful direct gaze.\n2) 33-year-old male, round face with wide cheekbones and a dimple, short soft grey cloth field cap, blue-grey jacket, quietly upbeat, slight angle left.\n3) 43-year-old male staff officer, narrow face and long eyebrows, small period wire spectacles, cropped neatly parted black hair no cap, muted brown tunic, calm.\n4) 27-year-old male, thick brows, broad forehead and square jaw, slim short-peaked khaki cloth military cap, blue-grey stand collar, reserved.\nMiddle row left to right:\n5) 50-year-old male with weathered copper complexion, high angular cheekbones, deep smile lines, soft dark wool cap, heavy grey cotton coat, broad unposed smile visible in eyes.\n6) 35-year-old male, slender oval face, fine slightly crooked nose, cropped hair brushed off the forehead, khaki tunic, alert three-quarter view right.\n7) 39-year-old male, large round features, broad mouth and noticeable ears, clean-shaven, soft grey Chinese field cap pushed back, slate tunic, affable.\n8) 31-year-old male, lean face with distinctive dark brows and long lips, clean-shaven, short-cropped bare head, lightly padded coat with worn collar, straight-on intense gaze.\nBottom row left to right:\n9) 31-year-old female, heart-shaped face, jaw-length straight ear-tucked bob with side part, blue-grey tunic, calm direct bearing, no cosmetics.\n10) 42-year-old female, strong square jaw, mature fine lines, neatly tied hair under a plain soft khaki field cap, grey uniform, intelligent watchful eyes.\n11) 27-year-old female, round cheekbones and sun-weathered skin, neatly cropped short hair under a grey cloth cap worn straight, khaki coat, confident expression.\n12) 37-year-old female, long gentle oval face, worn oval wire spectacles, dark hair center-parted and drawn into a low bun behind her ears, dark blue-grey tunic, alert slight angle left.\nOverall like twelve observed life studies; portraits retain their personal silhouettes, painterly definition and accurate period feeling. Exact 4 cols, exactly 3 rows."
+  },
+  "portrait_pack_cover": {
+    "file": "portrait-pack-cover.png",
+    "source_file": "exec-49ac4cb1-f00d-4ea5-87e1-ae7a9c15eae0.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "6993352add4480e505bf7ef2276366f5338c30671b5c2bedb443b4d7164fc95c",
+    "bytes": 2893505,
+    "target": "mods/fenghuo_portraits/thumbnail.png",
+    "game_rgb_sha256": "558f2eb0abb3f9ed20b48175f0eaf27132d21c5abf68933a27aa19e284685370",
+    "recipe": "RGB resize to (512,512) using Pillow LANCZOS; exact byte equality of the full decoded RGB buffer.",
+    "original_prompt": "Generate one square 1:1 Steam Workshop cover for a cosmetic add-on for Hearts of Iron IV. The provided atlas is the artwork style and people reference. Feature three diverse fictional Chinese officers from the atlas, centered woman in soft worn gray cap, older mustached man with graying swept hair on left, youthful short-haired man on right. Their shoulders and faces clearly visible. A cool slate blue and desaturated archival teal period photographic plate aesthetic, subtle paper and photo wear, dignified, realistic hand-painted illustration. This is a fictional portrait collection with no weapons, no flags, no insignia, no political symbols, and no likenesses of public figures. Layout: upper 56 percent uses three clear faces, bottom 35 percent is a flat deep slate area, large perfectly legible cream-colored Chinese heading exactly “通用肖像” with four characters, then modest but clearly legible cream-colored subheading exactly “烽火将星”. Only these eight Chinese characters anywhere, rendered in visually refined bold Chinese Song type. Keep text and faces at least 7 percent from exterior edges. At 120px thumbnail size it should remain very legible. No logo, no badges, no watermark, no border. Distinct slate blue archival mood from the full edition's reddish-brown cover.",
+    "reference_file": "generic-officers-atlas.png"
+  }
+}

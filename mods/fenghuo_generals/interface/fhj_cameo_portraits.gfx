@@ -1,0 +1,42 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_fhj_ding_wei_large"
+		texturefile = "gfx/leaders/fhj/ding_wei_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_ding_wei_small"
+		texturefile = "gfx/leaders/fhj/ding_wei_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_kong_jie_large"
+		texturefile = "gfx/leaders/fhj/kong_jie_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_kong_jie_small"
+		texturefile = "gfx/leaders/fhj/kong_jie_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zhang_beihai_large"
+		texturefile = "gfx/leaders/fhj/zhang_beihai_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_zhang_beihai_small"
+		texturefile = "gfx/leaders/fhj/zhang_beihai_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_ding_yi_large"
+		texturefile = "gfx/leaders/fhj/ding_yi_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_ding_yi_small"
+		texturefile = "gfx/leaders/fhj/ding_yi_small.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_wang_miao_large"
+		texturefile = "gfx/leaders/fhj/wang_miao_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_wang_miao_small"
+		texturefile = "gfx/leaders/fhj/wang_miao_small.dds"
+	}
+}

@@ -59,6 +59,16 @@ fhj_personnel = {
 				coordination_skill = 2
 				legacy_id = -1
 			}
+			# The naval appointment starts at level three. Retain earned campaign levels.
+			PRC_ziao_jingguang = {
+				if = {
+					limit = { has_variable = fhj_campaign_levels_gained }
+					for_loop_effect = {
+						end = fhj_campaign_levels_gained
+						add_skill_level = 1
+					}
+				}
+			}
 		}
 	}
 

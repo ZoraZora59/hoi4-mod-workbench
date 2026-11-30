@@ -9,8 +9,53 @@ on_actions = {
 			}
 		}
 	}
+	# ROOT capitulated to FROM. The war may continue under another Axis major.
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = JAP }
+				if = {
+					limit = {
+						PRC = { has_war_with = JAP has_capitulated = no }
+						FROM = {
+							NOT = { original_tag = JAP }
+							OR = {
+								tag = PRC
+								has_war_together_with = PRC
+							}
+						}
+					}
+					PRC = { set_country_flag = fhj_japan_capitulated_to_our_side }
+				}
+				else = {
+					PRC = { clr_country_flag = fhj_japan_capitulated_to_our_side }
+				}
+			}
+		}
+	}
+	# Peace conferences call this once per winner/loser pair.
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					tag = PRC
+					FROM = { tag = JAP }
+				}
+				set_country_flag = fhj_won_japan_conference
+			}
+		}
+	}
 	on_daily_PRC = {
 		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					has_character = fhj_xu_haidong
+					has_game_rule = { rule = fhj_fiction_rule option = FHJ_ON }
+					NOT = { has_country_flag = fhj_victory_event_sent }
+				}
+				fhj_update_fiction_victory = yes
+			}
 			if = {
 				limit = {
 					has_capitulated = no

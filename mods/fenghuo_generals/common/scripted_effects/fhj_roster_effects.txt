@@ -13,6 +13,19 @@ fhj_update_roster = {
 		fhj_configure_zuo_quan = yes
 		log = "FHJ: PRC roster initialized"
 	}
+	# Existing saves have already run Lin Biao's original skill setup.
+	if = {
+		limit = {
+			NOT = { has_country_flag = fhj_lin_biao_portrait_applied }
+			has_character = PRC_lin_biao
+		}
+		PRC_lin_biao = {
+			set_portraits = {
+				army = { large = GFX_fhj_lin_biao_large small = GFX_fhj_lin_biao_small }
+			}
+		}
+		set_country_flag = fhj_lin_biao_portrait_applied
+	}
 	if = {
 		limit = {
 			date > 1936.10.18
@@ -102,6 +115,10 @@ fhj_update_roster = {
 	fhj_upgrade_existing_commander_balance = yes
 	fhj_apply_commander_growth = yes
 	fhj_apply_long_march_experience = yes
+	if = {
+		limit = { has_capitulated = no }
+		fhj_update_war_training = yes
+	}
 
 	if = {
 		limit = {
@@ -161,6 +178,18 @@ fhj_update_roster = {
 		}
 		set_country_flag = fhj_independent_regiment_ready
 		country_event = { id = fhj.102 }
+	}
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = fhj_li_yunlong_in_service
+			NOT = { has_country_flag = fhj_jinxibei_event_sent }
+			has_game_rule = { rule = fhj_fiction_rule option = FHJ_ON }
+			has_character = fhj_li_yunlong
+			fhj_li_yunlong = { num_units > 0 }
+		}
+		set_country_flag = fhj_jinxibei_event_sent
+		country_event = { id = fhj.103 }
 	}
 	if = {
 		limit = { has_game_rule = { rule = fhj_casualties_rule option = FHJ_ON } }

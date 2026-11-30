@@ -33,3 +33,35 @@ country_event = {
 		fhj_li_yunlong = { add_unit_leader_trait = fhj_independent_regiment }
 	}
 }
+
+country_event = {
+	id = fhj.103
+	title = fhj.103.t
+	desc = fhj.103.d
+	picture = GFX_report_event_chinese_officers
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+
+	option = {
+		name = fhj.103.a
+		custom_effect_tooltip = fhj_jinxibei_joins
+		hidden_effect = { fhj_recruit_jinxibei_generals = yes }
+	}
+}
+
+country_event = {
+	id = fhj.104
+	title = fhj.104.t
+	desc = fhj.104.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = PRC }
+
+	option = {
+		name = fhj.104.a
+		custom_effect_tooltip = fhj_three_body_joins
+		hidden_effect = { fhj_recruit_victory_visitors = yes }
+	}
+}

@@ -1,0 +1,68 @@
+# The iterator only visits leaders with an available command. The same check on
+# later days picks up appointments from the mod, focuses and DLC.
+fhj_award_resistance_training = {
+	every_unit_leader = {
+		limit = {
+			NOT = { has_character_flag = fhj_resistance_training }
+			fhj_is_founding_commander = yes
+		}
+		set_character_flag = fhj_resistance_training
+		fhj_gain_campaign_levels = yes
+	}
+}
+
+fhj_award_civil_training = {
+	every_unit_leader = {
+		limit = {
+			NOT = { has_character_flag = fhj_civil_training }
+			fhj_is_founding_commander = yes
+		}
+		set_character_flag = fhj_civil_training
+		fhj_gain_campaign_levels = yes
+	}
+}
+
+fhj_gain_campaign_levels = {
+	if = {
+		limit = { is_field_marshal = yes skill < 9 }
+		add_skill_level = 1
+		add_to_variable = { fhj_campaign_levels_gained = 1 }
+	}
+	if = {
+		limit = { skill < 9 }
+		add_skill_level = 1
+		add_to_variable = { fhj_campaign_levels_gained = 1 }
+	}
+}
+
+fhj_update_war_training = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = fhj_resistance_training_notified }
+			fhj_at_war_with_japan = yes
+		}
+		set_country_flag = fhj_resistance_training_notified
+		country_event = { id = fhj.105 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = fhj_civil_training_notified }
+			any_enemy_country = {
+				OR = {
+					tag = CHI
+					has_cosmetic_tag = CHI_warlord_leader
+				}
+			}
+		}
+		set_country_flag = fhj_civil_training_notified
+		country_event = { id = fhj.106 }
+	}
+	if = {
+		limit = { has_country_flag = fhj_resistance_training }
+		fhj_award_resistance_training = yes
+	}
+	if = {
+		limit = { has_country_flag = fhj_civil_training }
+		fhj_award_civil_training = yes
+	}
+}

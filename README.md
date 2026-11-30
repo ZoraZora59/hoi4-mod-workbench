@@ -2,6 +2,17 @@
 
 一个仓库可以维护多个独立的 Steam 创意工坊作品。每个模组的可发布内容放在 `mods/<标识>/`，有自己的 `descriptor.mod`、模组版本和工坊 ID。原版游戏文件保留在 Steam 库。设计文档、工具和测试记录放在各模组目录之外。
 
+## 在分支里迭代《烽火将星》
+
+克隆仓库后，在仓库根目录运行以下 PowerShell 命令即可开始修改完整版。脚本、双语文本和游戏加载的 DDS 都随 Git 提供。
+
+```powershell
+git switch -c feature/fenghuo-update
+py -3.12 -X utf8 tools/hoi4.py check fenghuo_generals
+```
+
+玩法和人物到任条件见[模组说明](docs/烽火将星.md)。要改头像，先看[美术源文件和导出方法](art/fenghuo_generals/portraits/README.md)，其中包含高清画稿、参考图和裁切参数。在本机游戏中试用分支时，按下文的 `link` 步骤登记对应模组。
+
 ## 试用已登记的示例
 
 本机装有 Steam 版 HOI4 **1.20.1.0 (724a)** 和 Paradox Launcher **2026.14**。示例叫 **[本地测试] HOI4 工作台**，已登记到本机的模组目录。它提供一个手动触发的双语事件，没有自动开局效果。

@@ -1,4 +1,4 @@
-version="0.1.2"
+version="0.1.3"
 name="烽火将星"
 supported_version="1.20.*"
 tags={

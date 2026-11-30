@@ -1,5 +1,13 @@
 spriteTypes = {
 	spriteType = {
+		name = "GFX_fhj_lin_biao_large"
+		texturefile = "gfx/leaders/fhj/lin_biao_large.dds"
+	}
+	spriteType = {
+		name = "GFX_fhj_lin_biao_small"
+		texturefile = "gfx/leaders/fhj/lin_biao_small.dds"
+	}
+	spriteType = {
 		name = "GFX_fhj_he_long_large"
 		texturefile = "gfx/leaders/fhj/he_long_large.dds"
 	}

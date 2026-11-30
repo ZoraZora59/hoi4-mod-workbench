@@ -1,0 +1,96 @@
+{
+  "title": "烽火将星主包工坊封面",
+  "canvas": "main-pack-cover-reconstructed.png",
+  "canvas_resolution": [
+    1024,
+    1024
+  ],
+  "canvas_sha256": "d7cafa12a85c656327e858d55699af7fca6fdf5347e0f4845a40fcdd7e7a9b6e",
+  "game_preview": "mods/fenghuo_generals/thumbnail.png",
+  "game_resolution": [
+    512,
+    512
+  ],
+  "game_sha256": "f6e1f835faaddf48edad8347941b36fc8f3413c2daf070f1deaefb29312f8d03",
+  "rebuild_script": "full-cover.py",
+  "verification": {
+    "canvas_exact_rgb": true,
+    "game_preview_exact_rgb": true,
+    "game_preview_exact_png": true
+  },
+  "layers": [
+    {
+      "slug": "su_yu",
+      "file": "full-cover-layers/su_yu.dds",
+      "sha256": "7db9524242d76ce9d983f1b351fda815d4cf31b0b4d22ec67359b8a12be1938f",
+      "original_git_path": "mods/fenghuo_generals/gfx/leaders/fhj/su_yu_large.dds",
+      "input_pixels": [
+        156,
+        210
+      ],
+      "box_in_1024_canvas": [
+        0,
+        0,
+        338,
+        670
+      ],
+      "centering": [
+        0.5,
+        0.32
+      ],
+      "saturation": 0.8,
+      "contrast": 1.06
+    },
+    {
+      "slug": "he_long",
+      "file": "full-cover-layers/he_long.dds",
+      "sha256": "3d65f8fdc913281b8dc303f2617a741ec73323ef7e7a9780d76d1bc8d04c247d",
+      "original_git_path": "mods/fenghuo_generals/gfx/leaders/fhj/he_long_large.dds",
+      "input_pixels": [
+        156,
+        210
+      ],
+      "box_in_1024_canvas": [
+        338,
+        0,
+        688,
+        670
+      ],
+      "centering": [
+        0.45,
+        0.32
+      ],
+      "saturation": 0.9,
+      "contrast": 1.06
+    },
+    {
+      "slug": "chen_geng",
+      "file": "full-cover-layers/chen_geng.dds",
+      "sha256": "5054b57ee41c47d11d14b596d6936c274cde5ce455c5bde3ca384878ea344a0d",
+      "original_git_path": "mods/fenghuo_generals/gfx/leaders/fhj/chen_geng_large.dds",
+      "input_pixels": [
+        156,
+        210
+      ],
+      "box_in_1024_canvas": [
+        688,
+        0,
+        1024,
+        670
+      ],
+      "centering": [
+        0.5,
+        0.32
+      ],
+      "saturation": 0.8,
+      "contrast": 1.06
+    }
+  ],
+  "original_source_commit": "c3be296",
+  "historical_note": "当时只将512×512缩略图写盘。本次依据原合成程序和当时的三个156×210 DDS重制1024×1024设计画布。图中人物从左到右为粟裕、贺龙、陈赓。",
+  "system_fonts": [
+    "STZHONGS.TTF",
+    "msyhbd.ttc"
+  ],
+  "how_to_rebuild": "在 Windows 上使用 Pillow 13.0.0。以本目录为工作目录执行 python full-cover.py 可比对当前游戏封面。用 --canvas 与 --preview 可分别导出画布和缩略图。"
+}

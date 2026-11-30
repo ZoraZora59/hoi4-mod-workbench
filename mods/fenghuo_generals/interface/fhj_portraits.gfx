@@ -1,5 +1,5 @@
 # Original AI-illustrated interpretations of wartime appearances.
-# Fictional cameo uses an independent original face.
+# The lin_zhengshan sprites depict Li Yunlong, illustrated after Li Youbin in episode 1.
 spriteTypes = {
 	spriteType = {
 		name = "GFX_fhj_xu_haidong_large"
