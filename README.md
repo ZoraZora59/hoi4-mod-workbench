@@ -23,6 +23,8 @@ py -3.12 -X utf8 tools/hoi4.py check fenghuo_generals
 
 对本机这套环境，已用独立的启动器目录回读示例的中文名、来源 `local`、状态 `ready_to_play`、模组版本 `0.1.0` 和兼容声明 `1.20.*`。事件弹窗、两种语言的实际显示和工坊订阅端均留待客户端验收。[本机启动器验证记录](docs/launcher-probe.json)
 
+《烽火实业》发布包位于 `mods/fenghuo_industry/`，企业、内迁和开局彩蛋见[模组说明](docs/烽火实业.md)。
+
 ## 创建正式模组
 
 在此目录打开 PowerShell。工具使用 Python 3.12 或更新版的 Windows 标准库。下面用 `industry_notes` 演示，实际制作时换成作品自己的标识和名称。

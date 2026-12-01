@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ fhi_kang_tao_contract: "签收康陶的试制批次"
+ fhi_kang_tao_contract_desc: "军需处收到一份没有发报地点的装箱单。落款是康陶，箱内的试制装备附有量产文件，签收后即可交给兵工厂。"
+ fhi_kang_tao_reward_tt: "获得 §G10,000§! 套§Y康陶智能步兵装备§!，并立即开放量产。"
+ fhi_kang_tao_equipment: "康陶智能步兵装备"
+ fhi_kang_tao_equipment_short: "康陶智能武装"
+ fhi_kang_tao_equipment_desc: "康陶提供的智能步兵装备。生产图纸允许现有兵工厂直接投产。"
+ fhi_sinopec_contract: "接受中国石化的建厂合同"
+ fhi_sinopec_contract_desc: "一份印着中国石化抬头的工程合同送到了桌上。附表列出了一批随时可以安装的设备、电力接线图，以及给我们现有炼油厂的改造方案。"
+ fhi_sinopec_site_tt: "至少有一个本国拥有并完全控制的地区可容纳三座民用工厂和两座合成炼油厂。"
+ fhi_sinopec_reward_tt: "在可用的本国地区建成 §G3§! 座民用工厂和 §G2§! 座合成炼油厂，优先选择首都所在地区。\n补满当前燃油储备。\n长期获得燃油获取量 §G+100%§!、合成炼油厂建造速度 §G+75%§!、每座合成炼油厂橡胶产量 §G+2§!。"
+ fhi_sinopec: "中国石化"
+ fhi_sinopec_desc: "根据建厂合同改造合成油与橡胶生产工艺。现有和后续建成的合成炼油厂每座额外生产 2 单位橡胶。"

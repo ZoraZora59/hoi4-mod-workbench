@@ -1,0 +1,17 @@
+fhi_dasheng_construction = {
+	enable = { controls_province = 4091 }
+	production_speed_industrial_complex_factor = 0.05
+}
+
+fhi_electrical_construction = {
+	enable = { fhi_has_electrical_access = yes }
+	production_speed_infrastructure_factor = 0.10
+}
+
+fhi_refugee_textile_repairs = {
+	enable = {
+		has_war = yes
+		controls_province = 8049
+	}
+	industry_repair_factor = 0.10
+}

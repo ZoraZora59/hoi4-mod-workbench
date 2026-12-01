@@ -1,0 +1,24 @@
+fhi_gongxian_relocation_route = {
+	controls_province = 9958 # Zhengzhou, the map proxy for Gongxian
+	controls_province = 7097 # Changsha
+}
+
+fhi_gongxian_available = {
+	NOT = { has_country_flag = fhi_gongxian_relocating }
+	if = {
+		limit = { has_country_flag = fhi_gongxian_relocated }
+		controls_province = 7097 # Changsha
+	}
+	else = {
+		controls_province = 9958 # Zhengzhou
+	}
+}
+
+fhi_mawei_available = {
+	controls_province = 4196 # Fuzhou, which contains the port
+}
+
+fhi_chafang_available = {
+	has_country_flag = fhi_chafang_opened
+	controls_province = 8049 # Yan'an, the map proxy for Chafang
+}

@@ -1,0 +1,6 @@
+technologies = {
+	fhi_kang_tao_equipment = {
+		allow = { always = no }
+		enable_equipments = { fhi_kang_tao_equipment }
+	}
+}

@@ -1,0 +1,47 @@
+fhi_steel_route_open = {
+	controls_province = 4619 # Wuhan
+	controls_province = 1612 # Yichang
+	controls_province = 6999 # Chongqing
+	controls_state = 1037
+}
+
+fhi_yunnan_electrical_partner = {
+	YUN = {
+		exists = yes
+		controls_state = 325
+		controls_province = 1319 # Kunming
+		OR = {
+			is_in_faction_with = ROOT
+			is_subject_of = ROOT
+		}
+	}
+}
+
+fhi_has_electrical_access = {
+	325 = { has_state_flag = fhi_kunming_electrical_ready }
+	OR = {
+		AND = {
+			controls_state = 325
+			controls_province = 1319
+		}
+		AND = {
+			original_tag = CHI
+			has_country_flag = fhi_kunming_electrical_agreement
+			fhi_yunnan_electrical_partner = yes
+		}
+	}
+}
+
+fhi_yumen_local_supplier = {
+	756 = {
+		has_state_flag = fhi_yumen_oil_developed
+		controller = {
+			OR = {
+				original_tag = GSM
+				original_tag = XSM
+			}
+			is_in_faction_with = ROOT
+			has_full_control_of_state = 756
+		}
+	}
+}

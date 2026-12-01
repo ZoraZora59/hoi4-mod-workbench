@@ -1,0 +1,32 @@
+fhi_finish_gongxian_relocation = {
+	clr_country_flag = fhi_gongxian_relocating
+	set_country_flag = fhi_gongxian_relocated
+	if = {
+		limit = { has_dlc = "Arms Against Tyranny" }
+		mio:fhi_gongxian_organization = {
+			set_mio_name_key = fhi_gongxian_relocated_name
+		}
+	}
+	else_if = {
+		limit = { has_idea = fhi_gongxian_transit_designer }
+		swap_ideas = {
+			remove_idea = fhi_gongxian_transit_designer
+			add_idea = fhi_gongxian_relocated_designer
+		}
+	}
+}
+
+fhi_abort_gongxian_relocation = {
+	clr_country_flag = fhi_gongxian_relocating
+	if = {
+		limit = { has_idea = fhi_gongxian_transit_designer }
+		if = {
+			limit = { controls_province = 9958 }
+			swap_ideas = {
+				remove_idea = fhi_gongxian_transit_designer
+				add_idea = fhi_gongxian_designer
+			}
+		}
+		else = { remove_ideas = fhi_gongxian_transit_designer }
+	}
+}

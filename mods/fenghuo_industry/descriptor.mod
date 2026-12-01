@@ -1,0 +1,10 @@
+version="0.1.0"
+name="烽火实业"
+supported_version="1.20.*"
+tags={
+	"Historical"
+	"Events"
+	"Gameplay"
+}
+picture="thumbnail.png"
+remote_file_id="3849202156"

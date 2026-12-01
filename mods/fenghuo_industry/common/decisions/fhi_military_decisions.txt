@@ -1,0 +1,88 @@
+fhi_industry = {
+	fhi_move_gongxian_arsenal = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			has_war = yes
+			NOT = { has_country_flag = fhi_gongxian_relocated }
+		}
+		available = {
+			fhi_gongxian_relocation_route = yes
+			NOT = { has_country_flag = fhi_gongxian_relocating }
+		}
+		cost = 35
+		days_remove = 35
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = fhi_gongxian_relocation_start_tt
+			hidden_effect = {
+				set_country_flag = fhi_gongxian_relocating
+				if = {
+					limit = { has_idea = fhi_gongxian_designer }
+					swap_ideas = {
+						remove_idea = fhi_gongxian_designer
+						add_idea = fhi_gongxian_transit_designer
+					}
+				}
+			}
+		}
+		cancel_trigger = { NOT = { fhi_gongxian_relocation_route = yes } }
+		cancel_effect = {
+			custom_effect_tooltip = fhi_gongxian_relocation_aborted_tt
+			hidden_effect = { fhi_abort_gongxian_relocation = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = fhi_gongxian_relocation_complete_tt
+			hidden_effect = {
+				if = {
+					limit = { fhi_gongxian_relocation_route = yes }
+					fhi_finish_gongxian_relocation = yes
+				}
+				else = { fhi_abort_gongxian_relocation = yes }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 12
+				has_war_with = JAP
+				has_political_power > 49
+			}
+		}
+	}
+
+	fhi_build_chafang_arsenal = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = PRC }
+		visible = {
+			date > 1938.2.28
+			NOT = { has_country_flag = fhi_chafang_opened }
+		}
+		available = { controls_province = 8049 } # Yan'an
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		cancel_trigger = { NOT = { controls_province = 8049 } }
+		cancel_effect = { custom_effect_tooltip = fhi_chafang_aborted_tt }
+		remove_effect = {
+			custom_effect_tooltip = fhi_chafang_opened_tt
+			hidden_effect = {
+				if = {
+					limit = { controls_province = 8049 }
+					set_country_flag = fhi_chafang_opened
+				}
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_political_power < 40
+			}
+			modifier = {
+				factor = 4
+				has_war_with = JAP
+			}
+		}
+	}
+}

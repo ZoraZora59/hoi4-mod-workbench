@@ -1,0 +1,317 @@
+fhi_industry = {
+	fhi_civil_minsheng_contract = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			OR = {
+				has_decision = fhi_civil_minsheng_contract
+				AND = {
+					has_war = yes
+					date > 1937.12.31
+					NOR = {
+						has_country_flag = fhi_steel_decision_made
+						has_country_flag = fhi_steel_in_transit
+					}
+				}
+			}
+		}
+		available = { fhi_steel_route_open = yes }
+		cost = 20
+		days_remove = 90
+		days_re_enable = 60
+		complete_effect = {
+			set_country_flag = { flag = fhi_minsheng_transport_active days = 90 }
+			custom_effect_tooltip = fhi_minsheng_contract_tt
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 150 }
+		}
+	}
+
+	fhi_civil_keep_steel_in_wuhan = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			date > 1937.12.31
+			NOR = {
+				has_country_flag = fhi_steel_decision_made
+				has_country_flag = fhi_steel_in_transit
+			}
+		}
+		available = { controls_province = 4619 }
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = fhi_steel_decision_made
+			1036 = { add_resource = { type = steel amount = 1 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	fhi_civil_move_steel = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			OR = {
+				has_decision = fhi_civil_move_steel
+				AND = {
+					date > 1937.12.31
+					NOR = {
+						has_country_flag = fhi_steel_decision_made
+						has_country_flag = fhi_steel_in_transit
+						has_country_flag = fhi_minsheng_transport_active
+					}
+				}
+			}
+		}
+		available = {
+			fhi_steel_route_open = yes
+			num_of_civilian_factories_available_for_projects > 0
+		}
+		cost = 35
+		days_remove = 60
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = { fhi_steel_route_open = no }
+		cancel_effect = { clr_country_flag = fhi_steel_in_transit }
+		complete_effect = { fhi_begin_steel_relocation = yes }
+		remove_effect = { fhi_finish_steel_relocation = yes }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1
+				has_war = yes
+				has_political_power > 120
+			}
+		}
+	}
+
+	fhi_civil_move_steel_with_minsheng = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			OR = {
+				has_decision = fhi_civil_move_steel_with_minsheng
+				AND = {
+					date > 1937.12.31
+					has_country_flag = fhi_minsheng_transport_active
+					NOR = {
+						has_country_flag = fhi_steel_decision_made
+						has_country_flag = fhi_steel_in_transit
+					}
+				}
+			}
+		}
+		available = {
+			fhi_steel_route_open = yes
+			num_of_civilian_factories_available_for_projects > 0
+		}
+		cost = 35
+		days_remove = 45
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = { fhi_steel_route_open = no }
+		cancel_effect = { clr_country_flag = fhi_steel_in_transit }
+		complete_effect = { fhi_begin_steel_relocation = yes }
+		remove_effect = { fhi_finish_steel_relocation = yes }
+		ai_will_do = { base = 1 }
+	}
+
+	fhi_civil_commission_electrical_factory = {
+		icon = generic_merge_plant_materiel
+		allowed = {
+			OR = {
+				original_tag = CHI
+				original_tag = YUN
+			}
+		}
+		visible = {
+			date > 1937.12.31
+			controls_state = 325
+			325 = { NOT = { has_state_flag = fhi_kunming_electrical_ready } }
+		}
+		available = {
+			controls_province = 1319
+			num_of_civilian_factories_available_for_projects > 0
+			325 = { NOT = { has_state_flag = fhi_kunming_electrical_work_in_progress } }
+		}
+		cost = 35
+		days_remove = 45
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 325 }
+				NOT = { controls_province = 1319 }
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress days = 46 } }
+			}
+			custom_effect_tooltip = fhi_electrical_commission_tt
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					controls_state = 325
+					controls_province = 1319
+				}
+				325 = {
+					clr_state_flag = fhi_kunming_electrical_work_in_progress
+					set_state_flag = fhi_kunming_electrical_ready
+				}
+			}
+		}
+		cancel_effect = { 325 = { clr_state_flag = fhi_kunming_electrical_work_in_progress } }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	fhi_civil_kunming_cooperate = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = CHI }
+		visible = {
+			date > 1937.12.31
+			YUN = { exists = yes }
+			NOT = { has_country_flag = fhi_kunming_electrical_agreement }
+			NOT = { controls_state = 325 }
+		}
+		available = {
+			fhi_yunnan_electrical_partner = yes
+			num_of_civilian_factories_available_for_projects > 0
+			325 = { NOT = { has_state_flag = fhi_kunming_electrical_work_in_progress } }
+		}
+		cost = 35
+		days_remove = 45
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = { fhi_yunnan_electrical_partner = no }
+		complete_effect = {
+			hidden_effect = {
+				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress days = 46 } }
+			}
+			custom_effect_tooltip = fhi_electrical_agreement_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { fhi_yunnan_electrical_partner = yes }
+				set_country_flag = fhi_kunming_electrical_agreement
+				325 = {
+					clr_state_flag = fhi_kunming_electrical_work_in_progress
+					set_state_flag = fhi_kunming_electrical_ready
+				}
+			}
+		}
+		cancel_effect = { 325 = { clr_state_flag = fhi_kunming_electrical_work_in_progress } }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	fhi_civil_expand_yanchang_oil = {
+		icon = generic_merge_plant_materiel
+		allowed = { original_tag = PRC }
+		visible = { 1032 = { NOT = { has_state_flag = fhi_yanchang_oil_expanded } } }
+		available = {
+			controls_state = 1032
+			controls_province = 8049
+		}
+		fire_only_once = yes
+		cost = 25
+		complete_effect = {
+			1032 = {
+				set_state_flag = fhi_yanchang_oil_expanded
+				add_resource = { type = oil amount = 1 }
+			}
+			add_fuel = 1000
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	fhi_civil_develop_yumen_oil = {
+		icon = generic_merge_plant_materiel
+		allowed = {
+			OR = {
+				original_tag = CHI
+				original_tag = PRC
+				original_tag = GSM
+				original_tag = XSM
+			}
+		}
+		visible = {
+			date > 1938.12.31
+			controls_state = 756
+			756 = { NOT = { has_state_flag = fhi_yumen_oil_developed } }
+		}
+		available = {
+			has_full_control_of_state = 756
+			num_of_civilian_factories_available_for_projects > 0
+		}
+		cost = 35
+		days_remove = 60
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = { NOT = { has_full_control_of_state = 756 } }
+		complete_effect = { custom_effect_tooltip = fhi_yumen_development_tt }
+		remove_effect = {
+			if = {
+				limit = { has_full_control_of_state = 756 }
+				756 = {
+					if = {
+						limit = { NOT = { has_state_flag = fhi_yumen_oil_developed } }
+						set_state_flag = fhi_yumen_oil_developed
+						add_resource = { type = oil amount = 2 }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	fhi_civil_purchase_yumen_fuel = {
+		icon = generic_merge_plant_materiel
+		allowed = {
+			OR = {
+				original_tag = CHI
+				original_tag = PRC
+			}
+		}
+		visible = {
+			date > 1938.12.31
+			756 = {
+				controller = {
+					OR = {
+						original_tag = GSM
+						original_tag = XSM
+					}
+				}
+			}
+		}
+		available = {
+			fhi_yumen_local_supplier = yes
+			num_of_civilian_factories_available_for_projects > 0
+		}
+		cost = 15
+		days_remove = 30
+		days_re_enable = 90
+		modifier = { civilian_factory_use = 1 }
+		cancel_trigger = { fhi_yumen_local_supplier = no }
+		complete_effect = { custom_effect_tooltip = fhi_yumen_purchase_tt }
+		remove_effect = {
+			if = {
+				limit = { fhi_yumen_local_supplier = yes }
+				add_fuel = 2000
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_political_power < 120 }
+		}
+	}
+}

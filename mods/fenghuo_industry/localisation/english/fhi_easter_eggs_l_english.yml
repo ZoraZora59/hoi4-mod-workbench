@@ -1,0 +1,13 @@
+﻿l_english:
+ fhi_kang_tao_contract: "Accept Kang Tao's Pilot Batch"
+ fhi_kang_tao_contract_desc: "The ordnance office has received a packing list with no place of origin. It is signed by Kang Tao. The crates contain a pilot batch and the drawings our arsenals need to put it into production."
+ fhi_kang_tao_reward_tt: "Receive §G10,000§! sets of §YKang Tao Smart Infantry Equipment§! and immediately unlock it for production."
+ fhi_kang_tao_equipment: "Kang Tao Smart Infantry Equipment"
+ fhi_kang_tao_equipment_short: "Kang Tao Smart Arms"
+ fhi_kang_tao_equipment_desc: "Smart infantry equipment supplied by Kang Tao. The accompanying drawings let our existing arsenals put it into production."
+ fhi_sinopec_contract: "Accept Sinopec's Construction Contract"
+ fhi_sinopec_contract_desc: "A construction contract carrying Sinopec's letterhead has arrived. Its appendices list equipment ready for installation, electrical plans and upgrades for our existing refineries."
+ fhi_sinopec_site_tt: "At least one owned, fully controlled state can accommodate three civilian factories and two synthetic refineries."
+ fhi_sinopec_reward_tt: "Build §G3§! Civilian Factories and §G2§! Synthetic Refineries in a suitable owned state, prioritizing the capital state.\nFill the current fuel stockpile.\nPermanently gain §G+100%§! fuel gain, §G+75%§! Synthetic Refinery construction speed and §G+2§! Rubber per Synthetic Refinery."
+ fhi_sinopec: "Sinopec"
+ fhi_sinopec_desc: "The construction contract improves synthetic fuel and rubber production. Every existing and future synthetic refinery produces 2 additional units of rubber."

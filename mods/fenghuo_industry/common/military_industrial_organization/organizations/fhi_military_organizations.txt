@@ -1,0 +1,99 @@
+fhi_gongxian_organization = {
+	include = generic_infantry_equipment_organization
+	name = fhi_gongxian_name
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	allowed = {
+		original_tag = CHI
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		owner = {
+			custom_trigger_tooltip = {
+				tooltip = fhi_gongxian_available_tt
+				fhi_gongxian_available = yes
+			}
+		}
+	}
+	delete_included_values = { initial_trait }
+	initial_trait = {
+		name = fhi_gongxian_mass_production
+		production_bonus = { production_capacity_factor = 0.05 }
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 2
+			owner = { has_war_with = JAP }
+		}
+	}
+}
+
+fhi_mawei_organization = {
+	name = fhi_mawei_name
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		original_tag = CHI
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = { owner = { fhi_mawei_available = yes } }
+	equipment_type = { mio_cat_eq_all_destroyer }
+	research_categories = { mio_cat_tech_all_destroyer_and_modules }
+	initial_trait = {
+		name = fhi_mawei_small_hulls
+		production_bonus = { production_cost_factor = -0.05 }
+	}
+	trait = {
+		token = fhi_mawei_hull_templates
+		name = fhi_mawei_hull_templates
+		icon = GFX_generic_mio_department_icon_ship_general_production
+		position = { x = 1 y = 0 }
+		production_bonus = { production_capacity_factor = 0.03 }
+	}
+	trait = {
+		token = fhi_mawei_short_range_trials
+		name = fhi_mawei_short_range_trials
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		all_parents = { fhi_mawei_hull_templates }
+		equipment_bonus = { reliability = 0.03 }
+	}
+}
+
+fhi_chafang_organization = {
+	name = fhi_chafang_name
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = {
+		original_tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { owner = { date > 1938.2.28 } }
+	available = {
+		owner = {
+			custom_trigger_tooltip = {
+				tooltip = fhi_chafang_available_tt
+				fhi_chafang_available = yes
+			}
+		}
+	}
+	equipment_type = { support_equipment }
+	research_categories = { support_tech }
+	initial_trait = {
+		name = fhi_chafang_repair_workshops
+		production_bonus = { production_cost_factor = -0.05 }
+	}
+	trait = {
+		token = fhi_chafang_interchangeable_tools
+		name = fhi_chafang_interchangeable_tools
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 0 }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+	trait = {
+		token = fhi_chafang_local_workshops
+		name = fhi_chafang_local_workshops
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x = 1 y = 1 }
+		all_parents = { fhi_chafang_interchangeable_tools }
+		production_bonus = { production_capacity_factor = 0.03 }
+	}
+}

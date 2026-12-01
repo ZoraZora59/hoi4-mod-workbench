@@ -1,0 +1,14 @@
+ideas = {
+	country = {
+		fhi_sinopec = {
+			picture = fhi_sinopec
+			removal_cost = -1
+			modifier = {
+				base_fuel_gain_factor = 1.0
+				fuel_gain_factor = 1.0
+				fuel_gain_factor_from_states = 1.0
+				production_speed_synthetic_refinery_factor = 0.75
+			}
+		}
+	}
+}

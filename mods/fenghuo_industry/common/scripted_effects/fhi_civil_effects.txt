@@ -1,0 +1,18 @@
+fhi_begin_steel_relocation = {
+	set_country_flag = fhi_steel_in_transit
+	custom_effect_tooltip = fhi_steel_relocation_reward_tt
+}
+
+fhi_finish_steel_relocation = {
+	clr_country_flag = fhi_steel_in_transit
+	if = {
+		limit = {
+			fhi_steel_route_open = yes
+			NOT = { has_country_flag = fhi_steel_decision_made }
+		}
+		set_country_flag = fhi_steel_decision_made
+		1037 = {
+			add_resource = { type = steel amount = 3 }
+		}
+	}
+}

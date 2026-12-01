@@ -1,0 +1,88 @@
+fhi_industry = {
+	fhi_kang_tao_contract = {
+		icon = GFX_decision_fhi_kang_tao
+		allowed = { fhi_easter_egg_country = yes }
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = fhi_kang_tao_claimed }
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+
+		complete_effect = {
+			custom_effect_tooltip = fhi_kang_tao_reward_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						fhi_easter_egg_country = yes
+						is_ai = no
+						NOT = { has_country_flag = fhi_kang_tao_claimed }
+					}
+					set_technology = {
+						fhi_kang_tao_equipment = 1
+						popup = no
+					}
+					add_equipment_to_stockpile = {
+						type = fhi_kang_tao_equipment
+						amount = 10000
+						producer = ROOT
+					}
+					set_country_flag = fhi_kang_tao_claimed
+					log = "FHI: [ROOT.GetTag] claimed Kang Tao contract"
+				}
+			}
+		}
+	}
+
+	fhi_sinopec_contract = {
+		icon = GFX_decision_fhi_sinopec
+		allowed = { fhi_easter_egg_country = yes }
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = fhi_sinopec_claimed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = fhi_sinopec_site_tt
+				any_owned_state = { fhi_sinopec_site = yes }
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+
+		complete_effect = {
+			custom_effect_tooltip = fhi_sinopec_reward_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						fhi_easter_egg_country = yes
+						is_ai = no
+						NOT = { has_country_flag = fhi_sinopec_claimed }
+						any_owned_state = { fhi_sinopec_site = yes }
+					}
+					if = {
+						limit = { capital_scope = { fhi_sinopec_site = yes } }
+						capital_scope = { fhi_build_sinopec_package = yes }
+					}
+					else = {
+						random_owned_controlled_state = {
+							limit = { fhi_sinopec_site = yes }
+							fhi_build_sinopec_package = yes
+						}
+					}
+					add_ideas = fhi_sinopec
+					modify_building_resources = {
+						building = synthetic_refinery
+						resource = rubber
+						amount = 2
+					}
+					set_fuel_ratio = 1.0
+					set_country_flag = fhi_sinopec_claimed
+					log = "FHI: [ROOT.GetTag] claimed Sinopec contract"
+				}
+			}
+		}
+	}
+}

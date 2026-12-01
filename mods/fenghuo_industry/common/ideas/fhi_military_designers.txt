@@ -1,0 +1,92 @@
+ideas = {
+	materiel_manufacturer = {
+		designer = yes
+
+		fhi_gongxian_designer = {
+			picture = generic_infantry_equipment_manufacturer_2
+			allowed = {
+				original_tag = CHI
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			visible = {
+				NOR = {
+					has_country_flag = fhi_gongxian_relocated
+					has_country_flag = fhi_gongxian_relocating
+				}
+			}
+			available = { controls_province = 9958 }
+			cancel = { NOT = { controls_province = 9958 } }
+			cost = 75
+			traits = { infantry_equipment_manufacturer }
+			equipment_bonus = {
+				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+
+		fhi_gongxian_transit_designer = {
+			picture = generic_infantry_equipment_manufacturer_2
+			allowed = {
+				original_tag = CHI
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			visible = { always = no }
+			available = { always = no }
+		}
+
+		fhi_gongxian_relocated_designer = {
+			picture = generic_infantry_equipment_manufacturer_2
+			allowed = {
+				original_tag = CHI
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			visible = { has_country_flag = fhi_gongxian_relocated }
+			available = { fhi_gongxian_available = yes }
+			cancel = { NOT = { controls_province = 7097 } }
+			cost = 75
+			traits = { infantry_equipment_manufacturer }
+			equipment_bonus = {
+				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+
+		fhi_chafang_designer = {
+			picture = generic_infantry_equipment_manufacturer_1
+			allowed = {
+				original_tag = PRC
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			visible = { date > 1938.2.28 }
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = fhi_chafang_available_tt
+					fhi_chafang_available = yes
+				}
+			}
+			cancel = { NOT = { controls_province = 8049 } }
+			cost = 75
+			traits = { support_equipment_manufacturer }
+			equipment_bonus = {
+				support_equipment = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+	}
+
+	naval_manufacturer = {
+		designer = yes
+
+		fhi_mawei_designer = {
+			picture = generic_naval_manufacturer_1
+			allowed = {
+				original_tag = CHI
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			available = { fhi_mawei_available = yes }
+			cancel = { NOT = { fhi_mawei_available = yes } }
+			cost = 75
+			traits = { naval_manufacturer }
+			equipment_bonus = {
+				ship_hull_light = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+	}
+}

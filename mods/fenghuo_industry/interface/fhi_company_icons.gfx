@@ -1,0 +1,21 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_decision_fhi_kang_tao"
+		texturefile = "gfx/interface/fhi/fhi_kang_tao_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_sinopec"
+		texturefile = "gfx/interface/fhi/fhi_sinopec_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_sinopec"
+		texturefile = "gfx/interface/fhi/fhi_sinopec_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_fhi_kang_tao_equipment_medium"
+		texturefile = "gfx/interface/fhi/fhi_kang_tao_equipment.dds"
+	}
+}

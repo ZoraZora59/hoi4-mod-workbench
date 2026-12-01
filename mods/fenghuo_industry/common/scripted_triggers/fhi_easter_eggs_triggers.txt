@@ -1,0 +1,30 @@
+fhi_easter_egg_country = {
+	OR = {
+		original_tag = CHI
+		original_tag = PRC
+	}
+}
+
+fhi_sinopec_site = {
+	is_owned_by = ROOT
+	is_fully_controlled_by = ROOT
+
+	# The contract adds shared slots. Compare completed buildings against the
+	# vanilla hard caps of 20 civilian factories, 3 refineries and 25 shared slots.
+	industrial_complex < 18
+	synthetic_refinery < 2
+	set_temp_variable = { fhi_sinopec_occupied_slots = building_level@industrial_complex }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@arms_factory }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@dockyard }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@synthetic_refinery }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@fuel_silo }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@stronghold_network }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@mega_gun_emplacement }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@rocket_site }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@nuclear_reactor }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@nuclear_reactor_heavy_water }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@commercial_nuclear_reactor }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@energy_infrastructure }
+	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@industrial_infrastructure }
+	check_variable = { fhi_sinopec_occupied_slots < 21 }
+}

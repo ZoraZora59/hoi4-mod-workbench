@@ -1,0 +1,57 @@
+ideas = {
+	industrial_concern = {
+		fhi_dasheng_textile = {
+			picture = generic_industrial_concern_1
+			allowed = { original_tag = CHI }
+			available = {
+				OR = {
+					controls_province = 4091 # Nantong
+					has_idea = fhi_dasheng_textile
+				}
+			}
+			cost = 75
+			on_add = { add_dynamic_modifier = { modifier = fhi_dasheng_construction } }
+			on_remove = { remove_dynamic_modifier = { modifier = fhi_dasheng_construction } }
+			ai_will_do = { base = 1 }
+		}
+
+		fhi_central_electrical_equipment = {
+			picture = generic_industrial_concern_1
+			allowed = {
+				OR = {
+					original_tag = CHI
+					original_tag = YUN
+				}
+			}
+			visible = { 325 = { has_state_flag = fhi_kunming_electrical_ready } }
+			available = {
+				OR = {
+					fhi_has_electrical_access = yes
+					has_idea = fhi_central_electrical_equipment
+				}
+			}
+			cost = 75
+			on_add = { add_dynamic_modifier = { modifier = fhi_electrical_construction } }
+			on_remove = { remove_dynamic_modifier = { modifier = fhi_electrical_construction } }
+			ai_will_do = { base = 1 }
+		}
+
+		fhi_yanan_refugee_textile = {
+			picture = generic_industrial_concern_1
+			allowed = { original_tag = PRC }
+			available = {
+				OR = {
+					AND = {
+						has_war = yes
+						controls_province = 8049 # Yan'an
+					}
+					has_idea = fhi_yanan_refugee_textile
+				}
+			}
+			cost = 50
+			on_add = { add_dynamic_modifier = { modifier = fhi_refugee_textile_repairs } }
+			on_remove = { remove_dynamic_modifier = { modifier = fhi_refugee_textile_repairs } }
+			ai_will_do = { base = 1 }
+		}
+	}
+}
