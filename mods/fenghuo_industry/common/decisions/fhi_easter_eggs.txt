@@ -25,9 +25,10 @@ fhi_industry = {
 					}
 					add_equipment_to_stockpile = {
 						type = fhi_kang_tao_equipment
-						amount = 10000
+						amount = 100000
 						producer = ROOT
 					}
+					add_ideas = fhi_kang_tao_program
 					set_country_flag = fhi_kang_tao_claimed
 					log = "FHI: [ROOT.GetTag] claimed Kang Tao contract"
 				}
@@ -76,7 +77,7 @@ fhi_industry = {
 					modify_building_resources = {
 						building = synthetic_refinery
 						resource = rubber
-						amount = 2
+						amount = 5
 					}
 					set_fuel_ratio = 1.0
 					set_country_flag = fhi_sinopec_claimed

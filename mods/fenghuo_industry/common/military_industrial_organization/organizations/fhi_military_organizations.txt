@@ -1,7 +1,7 @@
 fhi_gongxian_organization = {
 	include = generic_infantry_equipment_organization
 	name = fhi_gongxian_name
-	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	icon = GFX_idea_fhi_gongxian
 	allowed = {
 		original_tag = CHI
 		has_dlc = "Arms Against Tyranny"
@@ -30,7 +30,7 @@ fhi_gongxian_organization = {
 
 fhi_mawei_organization = {
 	name = fhi_mawei_name
-	icon = GFX_idea_generic_naval_manufacturer_1
+	icon = GFX_idea_fhi_mawei
 	allowed = {
 		original_tag = CHI
 		has_dlc = "Arms Against Tyranny"
@@ -61,7 +61,7 @@ fhi_mawei_organization = {
 
 fhi_chafang_organization = {
 	name = fhi_chafang_name
-	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	icon = GFX_idea_fhi_chafang
 	allowed = {
 		original_tag = PRC
 		has_dlc = "Arms Against Tyranny"

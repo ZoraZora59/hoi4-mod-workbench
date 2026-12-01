@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ fhi_kang_tao_division_name: "康陶军工组织"
+ fhi_kang_tao_designer: "$fhi_kang_tao_division_name$"
+ fhi_kang_tao_designer_desc: "康陶随首批装备送来成套工装与检验规程，由军工部门负责扩产和日常维护。"
+ fhi_kang_tao_factory_package: "成套工装与检验规程"
+ fhi_kang_tao_parallel_assembly: "并行总装工位"
+ fhi_kang_tao_adaptive_fire_control: "自适应火控"

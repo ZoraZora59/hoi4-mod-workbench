@@ -1,0 +1,66 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_fhi_gongxian"
+		texturefile = "gfx/interface/fhi/fhi_gongxian_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_mawei"
+		texturefile = "gfx/interface/fhi/fhi_mawei_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_chafang"
+		texturefile = "gfx/interface/fhi/fhi_chafang_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_dasheng"
+		texturefile = "gfx/interface/fhi/fhi_dasheng_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_central_electrical"
+		texturefile = "gfx/interface/fhi/fhi_central_electrical_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_fhi_refugee_textile"
+		texturefile = "gfx/interface/fhi/fhi_refugee_textile_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_gongxian"
+		texturefile = "gfx/interface/fhi/fhi_gongxian_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_chafang"
+		texturefile = "gfx/interface/fhi/fhi_chafang_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_minsheng"
+		texturefile = "gfx/interface/fhi/fhi_minsheng_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_steel_relocation"
+		texturefile = "gfx/interface/fhi/fhi_steel_relocation_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_central_electrical"
+		texturefile = "gfx/interface/fhi/fhi_central_electrical_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_yanchang"
+		texturefile = "gfx/interface/fhi/fhi_yanchang_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_fhi_yumen"
+		texturefile = "gfx/interface/fhi/fhi_yumen_decision.dds"
+	}
+}

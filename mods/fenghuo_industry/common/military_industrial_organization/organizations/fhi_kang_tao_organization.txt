@@ -1,0 +1,42 @@
+fhi_kang_tao_organization = {
+	name = fhi_kang_tao_division_name
+	icon = GFX_idea_fhi_kang_tao
+	allowed = {
+		OR = {
+			original_tag = CHI
+			original_tag = PRC
+		}
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { owner = { has_country_flag = fhi_kang_tao_claimed } }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = fhi_kang_tao_factory_package
+		production_bonus = { production_capacity_factor = 0.50 }
+		equipment_bonus = {
+			soft_attack = 0.15
+			hard_attack = 0.15
+			breakthrough = 0.10
+		}
+	}
+	trait = {
+		token = fhi_kang_tao_parallel_assembly
+		name = fhi_kang_tao_parallel_assembly
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 1 y = 0 }
+		mutually_exclusive = { fhi_kang_tao_adaptive_fire_control }
+		production_bonus = { production_capacity_factor = 0.15 }
+	}
+	trait = {
+		token = fhi_kang_tao_adaptive_fire_control
+		name = fhi_kang_tao_adaptive_fire_control
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 3 y = 0 }
+		mutually_exclusive = { fhi_kang_tao_parallel_assembly }
+		equipment_bonus = {
+			soft_attack = 0.15
+			hard_attack = 0.20
+		}
+	}
+}

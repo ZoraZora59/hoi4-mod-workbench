@@ -1,0 +1,27 @@
+ideas = {
+	materiel_manufacturer = {
+		designer = yes
+		fhi_kang_tao_designer = {
+			picture = fhi_kang_tao
+			allowed = {
+				OR = {
+					original_tag = CHI
+					original_tag = PRC
+				}
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			visible = { has_country_flag = fhi_kang_tao_claimed }
+			cost = 0
+			traits = { infantry_equipment_manufacturer }
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.35
+					soft_attack = 0.15
+					hard_attack = 0.15
+					breakthrough = 0.10
+				}
+			}
+		}
+	}
+}

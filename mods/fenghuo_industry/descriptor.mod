@@ -1,4 +1,4 @@
-version="0.1.0"
+version="0.1.1"
 name="烽火实业"
 supported_version="1.20.*"
 tags={

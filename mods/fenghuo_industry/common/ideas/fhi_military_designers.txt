@@ -3,7 +3,7 @@ ideas = {
 		designer = yes
 
 		fhi_gongxian_designer = {
-			picture = generic_infantry_equipment_manufacturer_2
+			picture = fhi_gongxian
 			allowed = {
 				original_tag = CHI
 				NOT = { has_dlc = "Arms Against Tyranny" }
@@ -24,7 +24,7 @@ ideas = {
 		}
 
 		fhi_gongxian_transit_designer = {
-			picture = generic_infantry_equipment_manufacturer_2
+			picture = fhi_gongxian
 			allowed = {
 				original_tag = CHI
 				NOT = { has_dlc = "Arms Against Tyranny" }
@@ -34,7 +34,7 @@ ideas = {
 		}
 
 		fhi_gongxian_relocated_designer = {
-			picture = generic_infantry_equipment_manufacturer_2
+			picture = fhi_gongxian
 			allowed = {
 				original_tag = CHI
 				NOT = { has_dlc = "Arms Against Tyranny" }
@@ -50,7 +50,7 @@ ideas = {
 		}
 
 		fhi_chafang_designer = {
-			picture = generic_infantry_equipment_manufacturer_1
+			picture = fhi_chafang
 			allowed = {
 				original_tag = PRC
 				NOT = { has_dlc = "Arms Against Tyranny" }
@@ -75,7 +75,7 @@ ideas = {
 		designer = yes
 
 		fhi_mawei_designer = {
-			picture = generic_naval_manufacturer_1
+			picture = fhi_mawei
 			allowed = {
 				original_tag = CHI
 				NOT = { has_dlc = "Arms Against Tyranny" }

@@ -1,7 +1,7 @@
 ideas = {
 	industrial_concern = {
 		fhi_dasheng_textile = {
-			picture = generic_industrial_concern_1
+			picture = fhi_dasheng
 			allowed = { original_tag = CHI }
 			available = {
 				OR = {
@@ -16,7 +16,7 @@ ideas = {
 		}
 
 		fhi_central_electrical_equipment = {
-			picture = generic_industrial_concern_1
+			picture = fhi_central_electrical
 			allowed = {
 				OR = {
 					original_tag = CHI
@@ -37,7 +37,7 @@ ideas = {
 		}
 
 		fhi_yanan_refugee_textile = {
-			picture = generic_industrial_concern_1
+			picture = fhi_refugee_textile
 			allowed = { original_tag = PRC }
 			available = {
 				OR = {

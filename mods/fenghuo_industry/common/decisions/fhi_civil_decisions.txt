@@ -1,6 +1,6 @@
 fhi_industry = {
 	fhi_civil_minsheng_contract = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_minsheng
 		allowed = { original_tag = CHI }
 		visible = {
 			OR = {
@@ -30,7 +30,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_keep_steel_in_wuhan = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_steel_relocation
 		allowed = { original_tag = CHI }
 		visible = {
 			date > 1937.12.31
@@ -50,7 +50,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_move_steel = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_steel_relocation
 		allowed = { original_tag = CHI }
 		visible = {
 			OR = {
@@ -87,7 +87,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_move_steel_with_minsheng = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_steel_relocation
 		allowed = { original_tag = CHI }
 		visible = {
 			OR = {
@@ -117,7 +117,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_commission_electrical_factory = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_central_electrical
 		allowed = {
 			OR = {
 				original_tag = CHI
@@ -169,7 +169,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_kunming_cooperate = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_central_electrical
 		allowed = { original_tag = CHI }
 		visible = {
 			date > 1937.12.31
@@ -210,7 +210,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_expand_yanchang_oil = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_yanchang
 		allowed = { original_tag = PRC }
 		visible = { 1032 = { NOT = { has_state_flag = fhi_yanchang_oil_expanded } } }
 		available = {
@@ -233,7 +233,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_develop_yumen_oil = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_yumen
 		allowed = {
 			OR = {
 				original_tag = CHI
@@ -275,7 +275,7 @@ fhi_industry = {
 	}
 
 	fhi_civil_purchase_yumen_fuel = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_yumen
 		allowed = {
 			OR = {
 				original_tag = CHI

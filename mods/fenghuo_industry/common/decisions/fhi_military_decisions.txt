@@ -1,6 +1,6 @@
 fhi_industry = {
 	fhi_move_gongxian_arsenal = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_gongxian
 		allowed = { original_tag = CHI }
 		visible = {
 			has_war = yes
@@ -52,7 +52,7 @@ fhi_industry = {
 	}
 
 	fhi_build_chafang_arsenal = {
-		icon = generic_merge_plant_materiel
+		icon = GFX_decision_fhi_chafang
 		allowed = { original_tag = PRC }
 		visible = {
 			date > 1938.2.28

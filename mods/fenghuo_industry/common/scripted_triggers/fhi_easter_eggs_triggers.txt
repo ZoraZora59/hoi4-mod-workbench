@@ -9,10 +9,10 @@ fhi_sinopec_site = {
 	is_owned_by = ROOT
 	is_fully_controlled_by = ROOT
 
-	# The contract adds shared slots. Compare completed buildings against the
-	# vanilla hard caps of 20 civilian factories, 3 refineries and 25 shared slots.
-	industrial_complex < 18
-	synthetic_refinery < 2
+	# Reserve room for 10 civilian factories and 3 refineries within the
+	# vanilla caps of 20 civilian factories, 3 refineries and 25 shared slots.
+	industrial_complex < 11
+	synthetic_refinery < 1
 	set_temp_variable = { fhi_sinopec_occupied_slots = building_level@industrial_complex }
 	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@arms_factory }
 	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@dockyard }
@@ -26,5 +26,5 @@ fhi_sinopec_site = {
 	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@commercial_nuclear_reactor }
 	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@energy_infrastructure }
 	add_to_temp_variable = { fhi_sinopec_occupied_slots = building_level@industrial_infrastructure }
-	check_variable = { fhi_sinopec_occupied_slots < 21 }
+	check_variable = { fhi_sinopec_occupied_slots < 13 }
 }
