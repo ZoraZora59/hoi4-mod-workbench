@@ -1,29 +1,30 @@
-# 钢铁雄心 IV 模组工作台
+# 钢铁雄心 IV · 中国题材模组系列
 
-一个仓库可以维护多个独立的 Steam 创意工坊作品。每个模组的可发布内容放在 `mods/<标识>/`，有自己的 `descriptor.mod`、模组版本和工坊 ID。原版游戏文件保留在 Steam 库。设计文档、工具和测试记录放在各模组目录之外。
+这里维护一系列面向《钢铁雄心 IV》的中国题材模组，涵盖史实人物、肖像和工业。各模组独立安装、订阅和更新。默认分支 `main` 汇集各作品的源码、设计资料和共用开发工具。
 
-## 在分支里迭代《烽火将星》
+## 模组目录
 
-克隆仓库后，在仓库根目录运行以下 PowerShell 命令即可开始修改完整版。脚本、双语文本和游戏加载的 DDS 都随 Git 提供。
+| 作品 | 内容 | 源码 | 工坊 |
+| --- | --- | --- | --- |
+| [烽火将星](docs/烽火将星.md) | 中共将领、军官档案、特质和可选彩蛋 | [fenghuo_generals](mods/fenghuo_generals/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3847282388) |
+| [烽火将星 · 通用肖像](docs/烽火将星.md#版本选择) | 中共随机陆军军官的 12 张通用肖像 | [fenghuo_portraits](mods/fenghuo_portraits/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3847426437) |
+| [烽火实业](docs/烽火实业.md) | 中国军工组织、实业公司、内迁和油矿决议 | [fenghuo_industry](mods/fenghuo_industry/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849202156) |
+
+发布版本、Git 提交和订阅端的核对结果见[版本台账](docs/版本台账.md)。追加模组时使用独立的 `mods/<标识>/`、描述符、版本和工坊 ID。设计、测试记录与可重建的美术源文件放在发布目录外。将星两版的区别和兼容说明见上表的作品文档。
+
+## 从源码试用一个模组
+
+开发工具面向 Windows，使用 Git、Python 3.12 或更新版本和 Steam 版《钢铁雄心 IV》。在仓库根目录运行以下命令。把 `fenghuo_industry` 换成要试用的目录标识。
 
 ```powershell
-git switch -c feature/fenghuo-update
-py -3.12 -X utf8 tools/hoi4.py check fenghuo_generals
+py -3.12 -X utf8 tools/hoi4.py doctor
+py -3.12 -X utf8 tools/hoi4.py check fenghuo_industry
+py -3.12 -X utf8 tools/hoi4.py link fenghuo_industry
 ```
 
-玩法和人物到任条件见[模组说明](docs/烽火将星.md)。要改头像，先看[美术源文件和导出方法](art/fenghuo_generals/portraits/README.md)，其中包含高清画稿、参考图和裁切参数。在本机游戏中试用分支时，按下文的 `link` 步骤登记对应模组。
+从 Steam 打开 HOI4，在 Paradox Launcher 中新建开发播放集，只启用刚登记的本地模组。已订阅同一作品时，按[工坊指南](docs/创意工坊发布.md#从订阅者角度验收)区分本地开发版和下载版。安装与配置由工具自动发现，可用 `HOI4_GAME_DIR` 指定含 `hoi4.exe` 的目录，用 `HOI4_USER_DIR` 指定游戏用户目录。要编辑作品，先从 `main` 新建分支，再按[迭代 SOP](docs/模组设计与调试.md#迭代-sop)登记范围和验收。
 
-## 试用已登记的示例
-
-本机装有 Steam 版 HOI4 **1.20.1.0 (724a)** 和 Paradox Launcher **2026.14**。示例叫 **[本地测试] HOI4 工作台**，已登记到本机的模组目录。它提供一个手动触发的双语事件，没有自动开局效果。
-
-1. 从 Steam 打开游戏启动器，在“Mod 库”找到示例。新建一个开发播放集，只加入并启用该示例。
-2. 开一个普通、非铁人单人新局。打开游戏控制台，输入 `event workbench_probe.1`。简中界面的预期结果是标题“工作台测试”和按钮“关闭”，切换英文后应显示“Workbench test”和“Close”。
-3. 查游戏用户目录的 `logs/game.log`，事件执行时脚本会写入 `WORKBENCH_PROBE_EVENT_LOADED`。日常游玩时从启动器选回原播放集。
-
-对本机这套环境，已用独立的启动器目录回读示例的中文名、来源 `local`、状态 `ready_to_play`、模组版本 `0.1.0` 和兼容声明 `1.20.*`。事件弹窗、两种语言的实际显示和工坊订阅端均留待客户端验收。[本机启动器验证记录](docs/launcher-probe.json)
-
-《烽火实业》发布包位于 `mods/fenghuo_industry/`，企业、内迁和开局彩蛋见[模组说明](docs/烽火实业.md)。
+[workbench_probe](mods/workbench_probe/) 是开发用的双语示例。按以上步骤登记后，在普通、非铁人单人局使用 `event workbench_probe.1`。简中应显示「工作台测试」和「关闭」，英文应显示「Workbench test」和「Close」，游戏用户目录的 `logs/game.log` 应出现 `WORKBENCH_PROBE_EVENT_LOADED`。
 
 ## 创建正式模组
 
@@ -45,9 +46,9 @@ py -3.12 -X utf8 tools/hoi4.py link industry_notes
 
 `check` 检查描述文件的关键字段、项目间的工坊 ID 冲突，以及本地化文件的 UTF-8 BOM 和语言头。游戏脚本的作用域和实际效果还要结合原版文档与游戏验证。
 
-`link` 在游戏用户目录的 `mod/` 下生成外部描述文件与同名 NTFS 目录联接。游戏和启动器从这个短标识目录读取 E 盘源码。改脚本或美术后直接重开游戏测试即可；改名称、版本、标签或依赖后重新执行 `link` 同步外部描述。若工坊 ID 与已有登记不一致，工具会保留原记录并提示核对。
+`link` 在游戏用户目录的 `mod/` 下生成外部描述文件与同名 NTFS 目录联接。游戏和启动器从这个短标识目录读取当前检出的模组源码。改脚本或美术后直接重开游戏测试即可；改名称、版本、标签或依赖后重新执行 `link` 同步外部描述。若工坊 ID 与已有登记不一致，工具会保留原记录并提示核对。
 
-第二个作品换用另一标识，重复上述步骤。每个作品使用自己的编辑器工作区和开发播放集。查看示例时可以直接打开 [示例编辑器工作区](.local/workbench_probe.code-workspace)。在另一台电脑上运行 `editor` 和 `link` 可重新生成本机文件。
+第二个作品换用另一标识，重复上述步骤。每个作品使用自己的编辑器工作区和开发播放集。运行 `editor workbench_probe` 可生成示例工作区 `.local/workbench_probe.code-workspace`。这些机器相关的工作区和模组登记由各自的 `editor`、`link` 命令生成。
 
 ## 查询脚本用法
 
@@ -91,9 +92,7 @@ py -3.12 -X utf8 tools/hoi4.py lookup resistance_target --json
 | 从确认改动走到实机验收、发布及环境恢复 | [迭代 SOP](docs/模组设计与调试.md#迭代-sop) |
 | 从玩法构想确定脚本、AI 行为和验收条件 | [模组设计与调试](docs/模组设计与调试.md)，含一个可量化的瑞典工业决议设计案例 |
 | 设置语法提示、查看国策树与事件树、处理新版指令误报 | [编辑器配置](docs/编辑器.md) |
-| 准备封面、首次发布、更新原条目、从订阅端复测 | [创意工坊发布指南](docs/创意工坊发布.md) |
+| 固定准出提交、核对远程标签、更新原工坊条目并验收下载版 | [版本准出与工坊发布 SOP](docs/创意工坊发布.md) |
 | 核对本机补丁的 trigger、effect、modifier、控制台命令 | `doctor` 输出的游戏目录下的 `documentation/`，并对照 `common/`、`events/` 中的同类对象 |
 
-在这台电脑，Steam 游戏位于 `E:\SteamLibrary\steamapps\common\Hearts of Iron IV`。工具通过 Steam 库清单寻找 App ID `394360`，根据启动器的 `gameDataPath` 和 Windows 实际“文档”位置定位本地模组。特殊安装可在当前终端将 `HOI4_GAME_DIR` 指向游戏安装目录，将 `HOI4_USER_DIR` 指向游戏用户目录。这两个变量只供工作台脚本使用。
-
-本仓库采用 UTF-8。新建普通脚本使用 UTF-8 无 BOM，英文和简中本地化的 `.yml` 均使用 UTF-8 带 BOM。Git 仓库在本机管理开发历史；正式发布通过 HOI4 启动器提交单个模组目录。[Paradox 官方制作与上传演示](https://www.youtube.com/watch?v=E7zIU3L2eUs) · [HOI4 创意工坊](https://steamcommunity.com/app/394360/workshop/)
+本仓库采用 UTF-8。新建普通脚本使用 UTF-8 无 BOM，英文和简中本地化的 `.yml` 均使用 UTF-8 带 BOM。GitHub 保存源码和版本历史。Steam 创意工坊通过 HOI4 启动器接收单个模组的发布包。[Paradox 官方制作与上传演示](https://www.youtube.com/watch?v=E7zIU3L2eUs) · [HOI4 创意工坊](https://steamcommunity.com/app/394360/workshop/)
