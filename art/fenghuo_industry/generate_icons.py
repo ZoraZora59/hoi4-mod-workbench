@@ -102,37 +102,8 @@ def atlas_badges():
 
 
 def kang_tao_equipment():
-    scale = 4
-    canvas = Image.new("RGBA", (128 * scale, 48 * scale))
-    draw = ImageDraw.Draw(canvas)
-    outline = [
-        (4, 18), (11, 14), (25, 14), (31, 11), (49, 11), (53, 6),
-        (68, 6), (75, 12), (98, 13), (107, 16), (123, 16), (123, 23),
-        (105, 23), (101, 27), (77, 30), (74, 40), (65, 41), (61, 31),
-        (54, 31), (48, 40), (42, 40), (44, 30), (30, 27), (24, 32),
-        (12, 33), (5, 28),
-    ]
-
-    def scaled(vertices):
-        return [(x * scale, y * scale) for x, y in vertices]
-
-    draw.polygon(scaled(outline), fill="#151b20")
-    draw.line(scaled(outline + [outline[0]]), fill="#111416", width=3 * scale)
-    draw.polygon(
-        scaled([(10, 19), (33, 15), (49, 13), (73, 14), (103, 18),
-                (96, 23), (71, 26), (48, 24), (29, 22), (11, 27)]),
-        fill="#68746f",
-    )
-    draw.polygon(
-        scaled([(33, 15), (47, 12), (71, 15), (80, 17), (70, 22), (44, 21)]),
-        fill="#bac2ae",
-    )
-    draw.line(scaled([(13, 23), (29, 18), (45, 18)]), fill="#889887", width=scale)
-    draw.line(scaled([(55, 9), (69, 9), (74, 12)]), fill="#b3eeeb", width=scale)
-    draw.line(scaled([(81, 21), (98, 19)]), fill="#83d8d2", width=scale)
-    draw.line(scaled([(105, 19), (121, 19)]), fill="#bcc3ac", width=scale)
-    draw.line(scaled([(66, 31), (68, 38)]), fill="#5a756d", width=2 * scale)
-    return canvas
+    with Image.open(Path(__file__).with_name("kang_tao_equipment.png")) as render:
+        return render.convert("RGBA")
 
 
 def save_dds(image, width, height, filename):

@@ -20,7 +20,7 @@ fhi_industry = {
 		days_remove = 90
 		days_re_enable = 60
 		complete_effect = {
-			set_country_flag = { flag = fhi_minsheng_transport_active days = 90 }
+			set_country_flag = { flag = fhi_minsheng_transport_active value = 1 days = 90 }
 			custom_effect_tooltip = fhi_minsheng_contract_tt
 		}
 		ai_will_do = {
@@ -145,7 +145,7 @@ fhi_industry = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress days = 46 } }
+				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress value = 1 days = 46 } }
 			}
 			custom_effect_tooltip = fhi_electrical_commission_tt
 		}
@@ -188,7 +188,7 @@ fhi_industry = {
 		cancel_trigger = { fhi_yunnan_electrical_partner = no }
 		complete_effect = {
 			hidden_effect = {
-				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress days = 46 } }
+				325 = { set_state_flag = { flag = fhi_kunming_electrical_work_in_progress value = 1 days = 46 } }
 			}
 			custom_effect_tooltip = fhi_electrical_agreement_tt
 		}

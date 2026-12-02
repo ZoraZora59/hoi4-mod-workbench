@@ -49,6 +49,26 @@ ideas = {
 			}
 		}
 
+		fhi_shilipu_designer = {
+			picture = generic_infantry_equipment_manufacturer_2
+			allowed = {
+				original_tag = PRC
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = fhi_shilipu_available_tt
+					fhi_shilipu_available = yes
+				}
+			}
+			cancel = { fhi_shilipu_available = no }
+			cost = 75
+			traits = { infantry_equipment_manufacturer }
+			equipment_bonus = {
+				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+
 		fhi_chafang_designer = {
 			picture = fhi_chafang
 			allowed = {
