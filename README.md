@@ -1,6 +1,6 @@
 # 钢铁雄心 IV · 中国题材模组系列
 
-这里维护一系列面向《钢铁雄心 IV》的中国题材模组，涵盖史实人物、肖像和工业。各模组独立安装、订阅和更新。默认分支 `main` 汇集各作品的源码、设计资料和共用开发工具。
+这里维护一系列面向《钢铁雄心 IV》的中国题材模组，涵盖史实人物、肖像、工业和统一后战役。各模组独立安装、订阅和更新。默认分支 `main` 汇集各作品的源码、设计资料和共用开发工具。
 
 ## 模组目录
 
@@ -9,6 +9,7 @@
 | [烽火将星](docs/烽火将星.md) | 中共将领、军官档案、特质和可选彩蛋 | [fenghuo_generals](mods/fenghuo_generals/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3847282388) |
 | [烽火将星 · 通用肖像](docs/烽火将星.md#版本选择) | 中共随机陆军军官的 12 张通用肖像 | [fenghuo_portraits](mods/fenghuo_portraits/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3847426437) |
 | [烽火实业](docs/烽火实业.md) | 中国军工组织、实业公司、内迁和油矿决议 | [fenghuo_industry](mods/fenghuo_industry/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849202156) |
+| [烽火寰宇](docs/烽火寰宇.md) | 中国统一后的 14 区扩张国策和区域整合决议 | [fenghuo_world](mods/fenghuo_world/) | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849481351) |
 
 发布版本、Git 提交和订阅端的核对结果见[版本台账](docs/版本台账.md)。追加模组时使用独立的 `mods/<标识>/`、描述符、版本和工坊 ID。设计、测试记录与可重建的美术源文件放在发布目录外。将星两版的区别和兼容说明见上表的作品文档。
 
@@ -25,8 +26,6 @@ py -3.12 -X utf8 tools/hoi4.py link fenghuo_industry
 从 Steam 打开 HOI4，在 Paradox Launcher 中新建开发播放集，只启用刚登记的本地模组。已订阅同一作品时，按[工坊指南](docs/创意工坊发布.md#从订阅者角度验收)区分本地开发版和下载版。安装与配置由工具自动发现，可用 `HOI4_GAME_DIR` 指定含 `hoi4.exe` 的目录，用 `HOI4_USER_DIR` 指定游戏用户目录。要编辑作品，先从 `main` 新建分支，再按[迭代 SOP](docs/模组设计与调试.md#迭代-sop)登记范围和验收。
 
 [workbench_probe](mods/workbench_probe/) 是开发用的双语示例。按以上步骤登记后，在普通、非铁人单人局使用 `event workbench_probe.1`。简中应显示「工作台测试」和「关闭」，英文应显示「Workbench test」和「Close」，游戏用户目录的 `logs/game.log` 应出现 `WORKBENCH_PROBE_EVENT_LOADED`。
-
-《烽火寰宇》位于 `mods/fenghuo_world/`，中国统一后的扩张国策和区域整合见[模组说明](docs/烽火寰宇.md)。
 
 ## 创建正式模组
 
