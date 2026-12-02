@@ -18,6 +18,10 @@ fhi_mawei_available = {
 	controls_province = 4196 # Fuzhou, which contains the port
 }
 
+fhi_shilipu_available = {
+	controls_province = 12356 # Wayaobao, the map proxy for Shilipu
+}
+
 fhi_chafang_available = {
 	has_country_flag = fhi_chafang_opened
 	controls_province = 8049 # Yan'an, the map proxy for Chafang

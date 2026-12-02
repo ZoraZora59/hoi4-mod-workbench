@@ -59,6 +59,29 @@ fhi_mawei_organization = {
 	}
 }
 
+fhi_shilipu_organization = {
+	include = generic_infantry_equipment_organization
+	name = fhi_shilipu_name
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	allowed = {
+		original_tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		owner = {
+			custom_trigger_tooltip = {
+				tooltip = fhi_shilipu_available_tt
+				fhi_shilipu_available = yes
+			}
+		}
+	}
+	delete_included_values = { initial_trait }
+	initial_trait = {
+		name = fhi_shilipu_repair_teams
+		production_bonus = { production_cost_factor = -0.05 }
+	}
+}
+
 fhi_chafang_organization = {
 	name = fhi_chafang_name
 	icon = GFX_idea_fhi_chafang
