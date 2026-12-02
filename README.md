@@ -25,6 +25,8 @@ py -3.12 -X utf8 tools/hoi4.py check fenghuo_generals
 
 《烽火实业》发布包位于 `mods/fenghuo_industry/`，企业、内迁和开局彩蛋见[模组说明](docs/烽火实业.md)。
 
+《烽火寰宇》位于 `mods/fenghuo_world/`，中国统一后的扩张国策和区域整合见[模组说明](docs/烽火寰宇.md)。
+
 ## 创建正式模组
 
 在此目录打开 PowerShell。工具使用 Python 3.12 或更新版的 Windows 标准库。下面用 `industry_notes` 演示，实际制作时换成作品自己的标识和名称。

@@ -1,0 +1,85 @@
+# Random character names for the regional administrations.
+
+FWA = {
+	male = { names = { Jun Wei Ren Hiroto Akira Haru Minho Jiho Kiet Huy Arun Ravi } }
+	female = { names = { Mei Lan Lian Aiko Hana Yuna Jiyeon Nari Linh Mai Anjali Kavya } }
+	surnames = { Lin Chen Shen Liang Morita Aoki Ishida Park Choi Han Nguyen Le Tran Rao Sen Iyer }
+}
+
+FWB = {
+	male = { names = { Arman Timur Nurlan Azamat Bekzat Rustam Akmal Farid Kamol Murod Askar Daler } }
+	female = { names = { Aigul Amina Zarina Madina Gulnara Dilnoza Laila Roza Zebo Zuhra Gulmira Aigerim } }
+	surnames = { Akbay Sapar Bekov Nurali Yuldash Karimov Sobirov Usmonov Sharipov Rahimov Niyazov Emomov Azimov Sultanov Asanov Kadyrov }
+}
+
+FWC = {
+	male = { names = { Baatar Batbayar Erdene Ganbold Otgon Tumen Mergen Altan Sayat Ilya Pavel Mikhail } }
+	female = { names = { Naran Saran Tuya Oyun Anu Enkh Bayarmaa Bolor Daria Elena Olga Vera } }
+	surnames = { Dorj Tsogt Bat Ochir Ganbaatar Chuluun Tseren Bilegt Balgan Kuzmin Karelin Sidorov Volkov Orlov Petrenko Baranov }
+}
+
+FWD = {
+	male = { names = { Ari Tane Mana Sione Iosefa Tevita Mika Ratu Samu Toma Hemi Noa } }
+	female = { names = { Moana Mere Aroha Malia Litia Sela Alisi Sina Ana Leilani Mara Tia } }
+	surnames = { Tupuola Talamaivao Vaea Taufatofua Vatu Takerei Rangi Rewi Kauri Naivalu Bale Vula Ratu Ahuriri Teva Manua }
+}
+
+FWE = {
+	male = { names = { Arthur Stanley Colin Gordon Hugh Bruce Eric Duncan Walter Edwin Harold Clive } }
+	female = { names = { Alice Edith Elsie Mabel Ruth Violet Ellen Agnes Eileen Gwen Joan Margaret } }
+	surnames = { Bennett Fraser Kent Walsh Hartley Doyle Nolan Greer Fletcher Durham Madden Flynn Abbott Murphy Bartlett Casey }
+}
+
+FWF = {
+	male = { names = { Andrei Mihai Viktor Ilya Ivan Luka Mykola Tomasz Marek Iurie Radu Oleg } }
+	female = { names = { Irina Olena Nadia Kateryna Ana Ilona Danuta Alina Mila Lidia Zofia Marta } }
+	surnames = { Hrytsenko Kovalenko Petrescu Stan Marin Popa Dobre Lupu Orlov Savin Chornyi Melnyk Novak Ostrowski Ceban Roman }
+}
+
+FWG = {
+	male = { names = { Anton Alois Jan Emil Felix Otto Hugo Karel Josef Milan Franz Lukas } }
+	female = { names = { Anna Elise Greta Klara Irena Elsa Marta Zora Vera Hilda Luise Sofia } }
+	surnames = { Berger Vogt Brandner Moser Leitner Steiner Holub Kolar Kral Dvorak Vesely Blaha Simek Urban Weber Adler }
+}
+
+FWH = {
+	male = { names = { Arvid Nils Ivar Einar Knut Olav Lars Erik Anders Leif Soren Jens } }
+	female = { names = { Astrid Signe Ingrid Liv Runa Tove Maja Tekla Freja Sigrid Mette Else } }
+	surnames = { Lind Berg Nygaard Lund Dahl Strand Ahlgren Viken Sund Voss Holm Skog Foss Moen Blom Norberg }
+}
+
+FWI = {
+	male = { names = { Arthur Hugh Roland Remy Marcel Lucien Rene Willem Jan Daniel Paulo Luis } }
+	female = { names = { Claire Elise Celine Lucie Irene Louise Marie Ada Rosa Isabel Rita Alice } }
+	surnames = { Mercier Favier Besson Rivard Durand Lambert Vermeer Decker Ryder Hayes Fletcher Costa Freitas Rubio Pardo Montero }
+}
+
+FWJ = {
+	male = { names = { Adel Karim Nabil Samir Rami Farid Youssef Omar Hatem Tariq Amine Idris } }
+	female = { names = { Amina Leila Nadia Salma Mouna Mariam Amal Samia Hanan Zahra Yasmin Noura } }
+	surnames = { Amin Hamdi Taleb Salem Mansour Mahdi Benali Idrissi Ziani Nassar Daoud Kamel Farag Amrani Touati Bensaid }
+}
+
+FWK = {
+	male = { names = { Thabo Themba Sipho Joseph Peter Isaac David Elias Andrew Amos Daniel Simon } }
+	female = { names = { Nomsa Thandi Lerato Dikeledi Ruth Miriam Esther Grace Joyce Flora Anna Hope } }
+	surnames = { Dlamini Mokoena Nkosi Mthembu Khumalo Ndlovu Molefe Mahlangu Maseko Jacobs Smit Daniels Kruger Botha Mensah Biko }
+}
+
+FWL = {
+	male = { names = { Henry James Calvin Miles Albert Grant Howard Warren Louis Franklin Ray Walter } }
+	female = { names = { Helen Florence Mary Martha Edna Clara Pearl Evelyn Betty June May Jean } }
+	surnames = { Adams Coleman Mercer Hayes Reed Parker Brooks Stuart Foster Sutton Baker Hill Mason Carter Ellis Watson }
+}
+
+FWM = {
+	male = { names = { Gordon Emile Arthur Leon Lucien Allan Robert Hugh Colin Rene Charles Jules } }
+	female = { names = { Adele Yvette Louise Alice Margot Jeanette Agnes Helen Ethel Eva Jeanne Doris } }
+	surnames = { Tremblay Beaulieu Leduc Pelletier Gagnon Bouchard Fortin Leclerc Bergeron Raymond Fraser Sinclair Murray Grant Stewart McKay }
+}
+
+FWN = {
+	male = { names = { Carlos Pedro Mateo Raul Emilio Diego Simon Arturo Miguel Rafael Manuel Luis } }
+	female = { names = { Elena Ines Isabel Marta Clara Luz Rosa Beatriz Alicia Teresa Ana Sofia } }
+	surnames = { Rojas Quispe Duarte Varela Mora Vargas Vidal Cardoso Almeida Munoz Ortiz Pinto Herrera Rivas Silva Teixeira }
+}

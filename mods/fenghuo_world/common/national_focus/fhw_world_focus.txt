@@ -1,0 +1,354 @@
+shared_focus = {
+	id = fhw_world_open
+	icon = GFX_goal_generic_national_unity
+	x = 20
+	y = 15
+
+	# The expanded Chinese trees use different heights and starting views.
+	offset = {
+		x = 0
+		y = 9
+		trigger = { has_focus_tree = china_communist_focus_sea }
+	}
+	offset = {
+		x = 20
+		y = 0
+		trigger = { has_focus_tree = china_nationalist_sea_focus }
+	}
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+
+	available = { fhw_is_unified = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_world_open_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_east_asia
+	icon = GFX_focus_generic_asia_liberation
+	prerequisite = { focus = fhw_world_open }
+	relative_position_id = fhw_world_open
+	x = -8
+	y = 1
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_east_asia_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_central_asia
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = fhw_world_open }
+	relative_position_id = fhw_world_open
+	x = 2
+	y = 1
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_central_asia_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_north_asia
+	icon = GFX_goal_generic_position_armies
+	prerequisite = { focus = fhw_world_open }
+	relative_position_id = fhw_world_open
+	x = 8
+	y = 1
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_north_asia_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_oceania
+	icon = GFX_focus_PHI_war_for_oceania
+	prerequisite = { focus = fhw_open_east_asia }
+	relative_position_id = fhw_world_open
+	x = -10
+	y = 2
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = { fhw_has_east_asia_foothold = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_oceania_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_australia
+	icon = GFX_goal_generic_defence
+	prerequisite = { focus = fhw_open_oceania }
+	relative_position_id = fhw_world_open
+	x = -12
+	y = 3
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = { fhw_has_oceania_foothold = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_australia_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_east_europe
+	icon = GFX_goal_generic_territory_or_war
+	prerequisite = { focus = fhw_open_central_asia focus = fhw_open_north_asia }
+	relative_position_id = fhw_world_open
+	x = 5
+	y = 2
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_central_asia
+				fhw_has_central_asia_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_north_asia
+				fhw_has_north_asia_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_east_europe_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_central_europe
+	icon = GFX_goal_generic_construct_civ_factory
+	prerequisite = { focus = fhw_open_east_europe }
+	relative_position_id = fhw_world_open
+	x = 3
+	y = 3
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = { fhw_has_east_europe_foothold = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_central_europe_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_north_europe
+	icon = GFX_focus_generic_coastal_fort
+	prerequisite = { focus = fhw_open_east_europe }
+	relative_position_id = fhw_world_open
+	x = 7
+	y = 3
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = { fhw_has_east_europe_foothold = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_north_europe_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_west_europe
+	icon = GFX_focus_usa_focus_on_europe
+	prerequisite = { focus = fhw_open_central_europe focus = fhw_open_north_europe }
+	relative_position_id = fhw_world_open
+	x = 5
+	y = 4
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_central_europe
+				fhw_has_central_europe_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_north_europe
+				fhw_has_north_europe_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_west_europe_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_north_africa
+	icon = GFX_focus_generic_africa_liberation
+	prerequisite = { focus = fhw_open_east_asia focus = fhw_open_west_europe }
+	relative_position_id = fhw_world_open
+	x = 0
+	y = 5
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_east_asia
+				fhw_has_south_asia_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_west_europe
+				fhw_has_west_europe_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_north_africa_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_south_africa
+	icon = GFX_focus_generic_africa_factory
+	prerequisite = { focus = fhw_open_north_africa }
+	relative_position_id = fhw_world_open
+	x = 0
+	y = 6
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = { fhw_has_north_africa_foothold = yes }
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_south_africa_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_united_states
+	icon = GFX_goal_generic_major_war
+	prerequisite = { focus = fhw_open_oceania focus = fhw_open_west_europe }
+	relative_position_id = fhw_world_open
+	x = -7
+	y = 5
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_oceania
+				fhw_has_oceania_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_west_europe
+				fhw_has_west_europe_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_united_states_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_canada
+	icon = GFX_goal_generic_alliance
+	prerequisite = { focus = fhw_open_oceania focus = fhw_open_west_europe }
+	relative_position_id = fhw_world_open
+	x = -11
+	y = 5
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_oceania
+				fhw_has_oceania_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_west_europe
+				fhw_has_west_europe_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_canada_tt
+	}
+}
+
+shared_focus = {
+	id = fhw_open_south_america
+	icon = GFX_focus_generic_south_america
+	prerequisite = { focus = fhw_open_south_africa focus = fhw_open_united_states }
+	relative_position_id = fhw_world_open
+	x = -4
+	y = 7
+
+	cost = 5
+	ai_will_do = { factor = 0 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+
+	available = {
+		OR = {
+			AND = {
+				has_completed_focus = fhw_open_south_africa
+				fhw_has_south_africa_foothold = yes
+			}
+			AND = {
+				has_completed_focus = fhw_open_united_states
+				fhw_has_united_states_foothold = yes
+			}
+		}
+	}
+
+	completion_reward = {
+		custom_effect_tooltip = fhw_open_south_america_tt
+	}
+}
