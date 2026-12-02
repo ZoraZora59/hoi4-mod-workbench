@@ -1,0 +1,50 @@
+fhw_is_chinese_unifier = {
+	OR = { original_tag = PRC original_tag = CHI }
+}
+
+fhw_is_unified = {
+	fhw_is_chinese_unifier = yes
+	is_subject = no
+	custom_trigger_tooltip = {
+		tooltip = fhw_unification_states_tt
+		fhw_owns_unification_states = yes
+	}
+}
+
+# STATE scope. Only the owner can hand over a fully controlled state.
+fhw_state_can_be_transferred = {
+	is_fully_controlled_by = OWNER
+	OR = {
+		is_owned_by = ROOT
+		AND = {
+			owner = { is_subject_of = ROOT }
+			OR = {
+				NOT = { is_core_of = OWNER }
+				owner = { check_variable = { num_core_states < 6 } }
+			}
+		}
+	}
+}
+
+# COUNTRY scope. ROOT is the proposing country.
+fhw_wargoal_owner_valid = {
+	NOT = {
+		tag = ROOT
+		is_subject_of = ROOT
+		is_in_faction_with = ROOT
+		has_war_with = ROOT
+	}
+	ROOT = { NOT = { has_wargoal_against = PREV } }
+}
+
+fhw_home_dockyard_site = {
+	is_owned_and_controlled_by = ROOT
+	is_fully_controlled_by = ROOT
+	free_building_slots = { building = dockyard size > 0 include_locked = yes }
+}
+
+fhw_home_factory_site = {
+	fhw_is_home_state = yes
+	is_fully_controlled_by = ROOT
+	free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+}

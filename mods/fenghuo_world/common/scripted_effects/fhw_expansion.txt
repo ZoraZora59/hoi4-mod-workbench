@@ -1,0 +1,54 @@
+fhw_develop_regional_capital = {
+	if = {
+		limit = { capital_scope = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } }
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	else = { add_offsite_building = { type = industrial_complex level = 1 } }
+	if = {
+		limit = {
+			any_owned_state = { is_fully_controlled_by = PREV naval_base > 0 naval_base < 10 }
+		}
+		random_owned_state = {
+			limit = {
+				is_fully_controlled_by = PREV
+				naval_base > 0
+				naval_base < 10
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 1
+				instant_build = yes
+				province = { all_provinces = yes limit_to_naval_base = yes }
+			}
+		}
+	}
+}
+
+fhw_develop_home_industry = {
+	if = {
+		limit = { 613 = { fhw_home_dockyard_site = yes } }
+		613 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+	}
+	else_if = {
+		limit = { 593 = { fhw_home_dockyard_site = yes } }
+		593 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+	}
+	else_if = {
+		limit = { any_owned_state = { fhw_home_factory_site = yes } }
+		random_owned_state = {
+			limit = { fhw_home_factory_site = yes }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	else = { add_offsite_building = { type = industrial_complex level = 1 } }
+}

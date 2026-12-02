@@ -1,0 +1,5 @@
+fhw_expansion = {
+	icon = GFX_decision_category_generic_foreign_policy
+	allowed = { fhw_is_chinese_unifier = yes }
+	visible = { has_completed_focus = fhw_world_open }
+}

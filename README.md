@@ -26,6 +26,8 @@ py -3.12 -X utf8 tools/hoi4.py link fenghuo_industry
 
 [workbench_probe](mods/workbench_probe/) 是开发用的双语示例。按以上步骤登记后，在普通、非铁人单人局使用 `event workbench_probe.1`。简中应显示「工作台测试」和「关闭」，英文应显示「Workbench test」和「Close」，游戏用户目录的 `logs/game.log` 应出现 `WORKBENCH_PROBE_EVENT_LOADED`。
 
+《烽火寰宇》位于 `mods/fenghuo_world/`，中国统一后的扩张国策和区域整合见[模组说明](docs/烽火寰宇.md)。
+
 ## 创建正式模组
 
 在此目录打开 PowerShell。工具使用 Python 3.12 或更新版的 Windows 标准库。下面用 `industry_notes` 演示，实际制作时换成作品自己的标识和名称。
